@@ -1,0 +1,11 @@
+# Dashboard reference and SEO — 14 October 2026
+
+The dashboard uses the supplied screenshot as a layout reference: dark desktop sidebar, Long Wing orange active navigation, compact searchable top bar, wide authoring area, and a separate author/publication panel. On smaller screens navigation wraps and authoring panels stack. Original Long Wing branding, self-hosted Inter and the requested 20/24/30 px heading scale remain in place. Author identity comes from authenticated revisions; no fictional author-photo or newsletter-publishing feature was copied. Independent approval remains enforced server-side.
+
+SEO now includes `/robots.txt`, a dynamic `/sitemap.xml` index, static-page sitemap and paged public-content sitemaps (1,000 entries per file). Only approved live articles, team profiles, cases and public reports are included. Drafts, internal reports, enquiry records, admin/API routes and the redirected legacy homepage are excluded. Withdrawal removes entries on the next sitemap request. Database failures return 503 rather than pretending the content catalogue is empty. Development/staging disallow indexing.
+
+Server-rendered structured metadata describes the company, visible pages, approved articles and consented team profiles. Visible breadcrumbs match their structured trail. JSON is escaped and uses the response CSP nonce. Staff pages and missing/private report routes do not generate structured metadata. No ratings, certifications, fleets, partnership claims or automatic copyright clearance were invented.
+
+Validation: type/lint/build, 34 unit/HTTP/SSR tests, actual Tiptap/admin component checks and isolated MongoDB sitemap/report-privacy regressions passed. Final production smoke verifies endpoint delivery and CSP nonce substitution. Browser visual QA remains pending under the recorded browser policy block; no workaround was used.
+
+References: [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [article metadata](https://developers.google.com/search/docs/appearance/structured-data/article). Search Console submission and real-domain indexing checks require deployment. Next release work remains final public design/content, production identity/MFA, retention/media lifecycle, backups/monitoring and hosting/deployment.

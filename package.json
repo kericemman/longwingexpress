@@ -1,0 +1,49 @@
+{
+  "name": "long-wing-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "tsx watch scripts/dev.ts",
+    "build": "npm run build --workspace shared && npm run build --workspace frontend && npm run build --workspace backend",
+    "start": "node backend/dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "smoke": "tsx scripts/smoke.ts",
+    "test:security": "node --import tsx --test backend/tests/security.test.ts",
+    "predev": "npm run build --workspace shared",
+    "db:check": "tsx scripts/database-check.ts",
+    "dev:local": "npm run build --workspace shared && tsx scripts/dev-local.ts",
+    "staff:setup": "tsx scripts/setup-staff.ts",
+    "email:work": "tsx scripts/email-worker.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/jsdom": "30.0.0",
+    "@types/multer": "2.3.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/yauzl": "3.4.0",
+    "eslint": "10.16.0",
+    "jsdom": "29.1.1",
+    "mongodb-memory-server": "11.3.0",
+    "prettier": "3.9.10",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

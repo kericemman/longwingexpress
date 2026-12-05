@@ -1,0 +1,93 @@
+[
+  {
+    "file": "aviation-ramp.svg",
+    "status": 200,
+    "type": "image/svg+xml",
+    "originalBytes": 2379,
+    "deliveredBytes": 2314
+  },
+  {
+    "file": "cargo-plane-photo.jpg",
+    "status": 200,
+    "type": "image/webp",
+    "originalBytes": 1274226,
+    "deliveredBytes": 117046
+  },
+  {
+    "file": "general-freight-photo.jpg",
+    "status": 200,
+    "type": "image/jpeg",
+    "originalBytes": 470444,
+    "deliveredBytes": 222914
+  },
+  {
+    "file": "temperature-cargo-photo.webp",
+    "status": 200,
+    "type": "image/jpeg",
+    "originalBytes": 393954,
+    "deliveredBytes": 316267
+  },
+  {
+    "file": "urgent-cargo-photo.jpg",
+    "status": 200,
+    "type": "image/webp",
+    "originalBytes": 131894,
+    "deliveredBytes": 70874
+  },
+  {
+    "file": "nairobi-city-photo.jpg",
+    "status": 200,
+    "type": "image/jpeg",
+    "originalBytes": 221433,
+    "deliveredBytes": 157577
+  },
+  {
+    "file": "port-sudan-city-photo.jpg",
+    "status": 200,
+    "type": "image/jpeg",
+    "originalBytes": 246988,
+    "deliveredBytes": 179747
+  },
+  {
+    "file": "juba-city-photo.jpg",
+    "status": 200,
+    "type": "image/jpeg",
+    "originalBytes": 553967,
+    "deliveredBytes": 164112
+  },
+  {
+    "file": "mogadishu-city-photo.jpg",
+    "status": 200,
+    "type": "image/webp",
+    "originalBytes": 257771,
+    "deliveredBytes": 157778
+  },
+  {
+    "file": "ndjamena-city-photo.jpg",
+    "status": 200,
+    "type": "image/webp",
+    "originalBytes": 179075,
+    "deliveredBytes": 108534
+  },
+  {
+    "file": "bangkok-city-photo.jpg",
+    "status": 200,
+    "type": "image/webp",
+    "originalBytes": 122172,
+    "deliveredBytes": 63224
+  },
+  {
+    "file": "long-wing-logo.jpg",
+    "status": 200,
+    "type": "image/webp",
+    "originalBytes": 42647,
+    "deliveredBytes": 23038
+  },
+  {
+    "file": "gen.jpg",
+    "status": 200,
+    "type": "image/webp",
+    "originalBytes": 6388529,
+    "deliveredBytes": 142642
+  }
+]

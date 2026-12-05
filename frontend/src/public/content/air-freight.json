@@ -1,0 +1,102 @@
+{
+  "cargo": [
+    {
+      "title": "General & Commercial Cargo",
+      "paragraphs": [
+        "Moving inventory, finished products, equipment, or other commercial goods?",
+        "We help importers, exporters, and freight forwarders explore air freight arrangements based on their shipment's origin, destination, weight, dimensions, and preferred delivery schedule."
+      ]
+    },
+    {
+      "title": "Perishables & Temperature-Sensitive Cargo",
+      "paragraphs": [
+        "Fresh produce, pharmaceuticals, and other temperature-sensitive shipments require particular attention to handling conditions.",
+        "Tell us about your product, required temperature range, packaging, and destination so we can assess the available logistics arrangements."
+      ]
+    },
+    {
+      "title": "Urgent & Aircraft-on-Ground (AOG) Cargo",
+      "paragraphs": [
+        "When an aircraft is grounded awaiting a replacement part, the consequences can extend across an entire operation.",
+        "We support inquiries involving AOG spare parts and other urgent cargo, with transportation options assessed according to timing, routing, and available capacity."
+      ]
+    },
+    {
+      "title": "Oversized, Industrial & Unconventional Cargo",
+      "paragraphs": [
+        "Some shipments require more planning than standard freight.",
+        "From mining equipment to oversized and unconventional goods, we help customers assess transportation requirements based on cargo dimensions, weight, handling needs, and available options."
+      ]
+    },
+    {
+      "title": "Live Animal Logistics",
+      "paragraphs": [
+        "Live-animal transportation comes with specific welfare, documentation, handling, and carrier requirements.",
+        "Share the type of animal, intended route, and shipment details so our team can review the requirements and available arrangements."
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Tell Us About Your Cargo",
+      "body": "Share the origin, destination, cargo description, weight, dimensions, and preferred shipping date. Let us know about any special handling requirements."
+    },
+    {
+      "title": "We Assess the Requirements",
+      "body": "Our cargo team reviews the shipment details and considers relevant routing, handling, documentation, and transportation requirements. We may request additional information before confirming available options."
+    },
+    {
+      "title": "Review Your Quotation and Arrangements",
+      "body": "Where a suitable option is available, we provide quotation details for your review, including the proposed services, applicable charges, and requirements for proceeding."
+    },
+    {
+      "title": "Confirm and Coordinate Your Shipment",
+      "body": "Once the quotation and arrangements are accepted, our team coordinates the agreed services and communicates the relevant next steps."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much does air freight cost?",
+      "paragraphs": [
+        "Air freight costs depend on the origin, destination, cargo weight and dimensions, shipment type, and available transportation options. Special handling, documentation, and other services may affect the final quotation.",
+        "Share your shipment details with our cargo team for a quote."
+      ]
+    },
+    {
+      "question": "What information do I need to request a freight quote?",
+      "paragraphs": [
+        "Provide the cargo description, origin, destination, weight, dimensions, and preferred shipping date.",
+        "For specialised cargo, include relevant handling or regulatory requirements. Our team may request additional details before preparing a quotation."
+      ]
+    },
+    {
+      "question": "How long will my air freight shipment take?",
+      "paragraphs": [
+        "Transit times depend on the route, airline schedules, cargo requirements, available capacity, and any customs or handling processes involved.",
+        "Our team can discuss estimated timelines after reviewing your shipment details."
+      ]
+    },
+    {
+      "question": "Can Long Wing Express assist with customs documentation?",
+      "paragraphs": [
+        "Yes. We offer customs facilitation, including guidance on clearance processes, regulatory requirements, and assistance with customs documentation.",
+        "The exact requirements depend on the goods and countries involved."
+      ]
+    },
+    {
+      "question": "Can you arrange transportation for pharmaceuticals, perishables, or oversized cargo?",
+      "paragraphs": [
+        "These are among the cargo categories covered by our air freight services.",
+        "Acceptance and suitable arrangements depend on the shipment's handling requirements, dimensions, documentation, routing, and available capacity.",
+        "Contact our team before making shipping commitments."
+      ]
+    },
+    {
+      "question": "Can I ship cargo to destinations outside Kenya?",
+      "paragraphs": [
+        "Long Wing Express has documented cargo experience involving destinations across Africa and beyond.",
+        "Available arrangements vary by destination and shipment requirements. Tell us where your cargo needs to go so our team can assess the options."
+      ]
+    }
+  ]
+}

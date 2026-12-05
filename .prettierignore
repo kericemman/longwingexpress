@@ -1,0 +1,8 @@
+node_modules
+**/dist
+prototype
+package-lock.json
+docs
+.env*
+backend/.env*
+frontend/public/assets

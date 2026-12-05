@@ -1,0 +1,90 @@
+[
+  {
+    "id": "S01",
+    "kind": "annual_volume",
+    "period_start": "2023-01-01",
+    "period_end": "2023-12-31",
+    "source_value_kg": "41353.40",
+    "display_tonnes": "41.35",
+    "evidence": "SRC01; underlying performance report missing",
+    "verification": "arithmetic_checked_not_independently_verified",
+    "public_delivery_allowed": false,
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "S02",
+    "kind": "annual_volume",
+    "period_start": "2024-01-01",
+    "period_end": "2024-12-31",
+    "source_value_kg": "231667.51",
+    "display_tonnes": "231.67",
+    "evidence": "SRC01; underlying performance report missing",
+    "verification": "arithmetic_checked_not_independently_verified",
+    "public_delivery_allowed": false,
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "S03",
+    "kind": "annual_volume",
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-31",
+    "source_value_kg": "316372.95",
+    "display_tonnes": "316.37",
+    "evidence": "SRC01; underlying performance report missing",
+    "verification": "arithmetic_checked_not_independently_verified",
+    "public_delivery_allowed": false,
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "S04",
+    "kind": "cumulative_volume",
+    "period": "2023\u20132025",
+    "calculated_kg": "589393.86",
+    "display_tonnes": "589.39",
+    "source_kg_rounded_as_stated_in_handover": "589393.86",
+    "rounding_note": "Summed displayed annual kg values equal 589393.86; verify originals before release",
+    "public_delivery_allowed": false,
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "S05",
+    "kind": "annual_cargo_volume_growth",
+    "period": "2023\u20132025",
+    "formula": "(2025 kg / 2023 kg - 1) * 100",
+    "calculated_percent": "665.0470",
+    "approved_display": "approximately 665%",
+    "not_revenue_or_on_time_performance": true,
+    "public_delivery_allowed": false,
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  }
+]

@@ -1,0 +1,377 @@
+[
+  {
+    "id": "C01",
+    "type": "page",
+    "title": "Homepage",
+    "proposed_route": "/",
+    "source": "SRC01 lines 27\u2013289",
+    "editorial_status": "locked_baseline",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "historic source report",
+      "approved media",
+      "contacts/recipients/privacy",
+      "operational scope"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C02",
+    "type": "page",
+    "title": "Air Freight",
+    "proposed_route": "/airfreight.html",
+    "source": "SRC01 lines 290\u2013475",
+    "editorial_status": "locked_baseline",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "four-step process confirmation",
+      "historic source report",
+      "media/rights"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C03",
+    "type": "page",
+    "title": "Air Charter",
+    "proposed_route": "/aircharter.html",
+    "source": "SRC01 lines 476\u2013733",
+    "editorial_status": "locked_baseline",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "broker/operator responsibilities",
+      "charter categories/medical evacuation scope",
+      "process",
+      "enquiry routing/privacy"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C04",
+    "type": "page",
+    "title": "GSA",
+    "proposed_route": "/GSA.html",
+    "source": "SRC01 lines 747\u2013843",
+    "editorial_status": "editorial_baseline",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "appointment scope/territories/authority",
+      "recipient/privacy/media rights"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C05",
+    "type": "page",
+    "title": "Flight Support",
+    "proposed_route": "/flightsupport.html",
+    "source": "SRC01 lines 844\u2013938",
+    "editorial_status": "editorial_baseline",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "airport/provider coverage, permits, hours",
+      "recipient/privacy/media rights"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C06",
+    "type": "page",
+    "title": "Aircraft Leasing",
+    "proposed_route": "/aircraftleasing.html",
+    "source": "SRC01 lines 939\u20131033",
+    "editorial_status": "editorial_baseline",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "mandates/model/lease products/responsibilities",
+      "recipient/privacy/media rights"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C07",
+    "type": "page",
+    "title": "Transport Consultancy",
+    "proposed_route": "/transportconsultancy.html",
+    "source": "SRC01 lines 1034\u20131131",
+    "editorial_status": "editorial_baseline",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "expertise/capacity/deliverables",
+      "recipient/privacy/media rights"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C08",
+    "type": "page",
+    "title": "About Us",
+    "proposed_route": "/aboutus.html",
+    "source": "SRC02",
+    "editorial_status": "draft",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "founding motivation and final text",
+      "biography authority",
+      "historical report"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C09",
+    "type": "page",
+    "title": "Solutions hub",
+    "proposed_route": "/solutions.html",
+    "source": "approved service baselines + existing site",
+    "editorial_status": "needs_assembly",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "assemble six-service hub and review relationships"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C10",
+    "type": "page",
+    "title": "Contact",
+    "proposed_route": "/contact.html",
+    "source": "existing website",
+    "editorial_status": "website_observation",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "verified numbers/address",
+      "general recipient",
+      "response expectation",
+      "approved copy"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C11",
+    "type": "page",
+    "title": "Destinations",
+    "proposed_route": "/destinations.html",
+    "source": "existing navigation",
+    "editorial_status": "not_retrieved",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "retrieve current content",
+      "historical-only review; no live-route inference"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C12",
+    "type": "article",
+    "title": "Articles",
+    "proposed_route": "/articles",
+    "source": "user platform scope",
+    "editorial_status": "no_approved_content_supplied",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "collect approved content/evidence; empty state until ready"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C13",
+    "type": "case_study",
+    "title": "Case studies",
+    "proposed_route": "/case-studies",
+    "source": "user platform scope",
+    "editorial_status": "no_approved_content_supplied",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "collect approved content/evidence; empty state until ready"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C14",
+    "type": "report",
+    "title": "Company reports",
+    "proposed_route": "/reports",
+    "source": "user platform scope",
+    "editorial_status": "no_approved_content_supplied",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "collect approved content/evidence; empty state until ready"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C15",
+    "type": "team",
+    "title": "Team",
+    "proposed_route": "/team",
+    "source": "user platform scope",
+    "editorial_status": "no_approved_content_supplied",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "collect approved content/evidence; empty state until ready"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C16",
+    "type": "policy",
+    "title": "Privacy notice",
+    "proposed_route": "/privacy",
+    "source": "user platform scope",
+    "editorial_status": "no_approved_content_supplied",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "collect approved content/evidence; empty state until ready"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "C17",
+    "type": "policy",
+    "title": "Website terms",
+    "proposed_route": "/terms",
+    "source": "user platform scope",
+    "editorial_status": "no_approved_content_supplied",
+    "operational_status": "pending",
+    "publication_status": "not_cleared",
+    "blockers": [
+      "collect approved content/evidence; empty state until ready"
+    ],
+    "accountable_owner": "Charles Simiyu",
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  }
+]

@@ -1,0 +1,363 @@
+[
+  {
+    "id": "R01",
+    "name_as_observed": "Fly Noor",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client1.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R02",
+    "name_as_observed": "Fits Cargo",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client2.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R03",
+    "name_as_observed": "Link Point Express",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client3.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R04",
+    "name_as_observed": "M\u00e9decins Sans Fronti\u00e8res (MSF)",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client4.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R05",
+    "name_as_observed": "Mitchell Cotts",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client5.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [
+      "https://www.longwingexpress.com/assets/imgs/Clients/client11.png"
+    ],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R06",
+    "name_as_observed": "TRAX Aviation",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client6.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R07",
+    "name_as_observed": "Safe Air",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client7.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R08",
+    "name_as_observed": "Zone Four",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client8.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R09",
+    "name_as_observed": "940 Air Cargo",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client9.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R10",
+    "name_as_observed": "ADL Aviation",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client10.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R12",
+    "name_as_observed": "Network Aviation Group",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client12.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R13",
+    "name_as_observed": "Scan Global Logistics",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client13.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R14",
+    "name_as_observed": "Ethiopian",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client14.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R15",
+    "name_as_observed": "Charleston Freight Ltd",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client15.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R16",
+    "name_as_observed": "Sky Masters International",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client16.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R17",
+    "name_as_observed": "ICRC",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client17.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R18",
+    "name_as_observed": "Transafrican Air",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client18.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R19",
+    "name_as_observed": "Treasure Cargo Services Ltd",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client19.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R20",
+    "name_as_observed": "Fresh Global Solutions",
+    "source_url": "https://www.longwingexpress.com/assets/imgs/Clients/client20.png",
+    "evidence_type": "homepage_referenced_logo_visually_inspected_prior_turn",
+    "relationship_type": "unconfirmed",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "duplicate_source_urls": [],
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  },
+  {
+    "id": "R21",
+    "name_as_observed": "Kenya Airways Cargo",
+    "source_url": "https://www.linkedin.com/posts/long-wing-express_aviation-cargo-kenyaairways-activity-7372203965402402816-gm-x",
+    "evidence_type": "company announcement dated 2025-09-10 inspected prior turn",
+    "relationship_type": "appointed cargo agent as announced; current scope pending",
+    "current_status": "unconfirmed",
+    "logo_rights": "pending",
+    "public_delivery_allowed": false,
+    "company_approval_instruction": {
+      "authority": "user",
+      "date": "2026-10-12",
+      "scope": "proceed with pending approvals treated as approved",
+      "evidence": "docs/phase-3/APPROVAL-OVERRIDE.md",
+      "independent_verification": false
+    }
+  }
+]

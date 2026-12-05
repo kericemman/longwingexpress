@@ -1,0 +1,1157 @@
+LONG WING EXPRESS
+MASTER WEBSITE DEVELOPER HANDOVER
+Consolidated approved source documents • October 2026
+IMPLEMENTATION PACKET — NOT A PUBLICATION CLEARANCE
+Document authority
+The four appended source handovers are merged in their original wording and sequence. Do not rewrite locked copy. The four newest service pages are approved editorial baselines, pending Charles Simiyu’s operational validation. Existing source files are retained separately.
+Scope and exclusions
+INCLUDED: Homepage; Air Freight; Air Charter; General Sales Agent; Flight Support; Aircraft Leasing; Transport Consultancy; shared requirements for SEO, CTAs, forms, analytics and developer implementation.
+DEFERRED: Team profiles. Do not invent team names, biographies, credentials, or placeholders that appear as published content.
+ABOUT US / CEO BIO: Charles-approved About Us text and the standalone locked CEO biography are not present as an independently verifiable source document in this packet. Retrieve their exact approved originals and insert without rewriting before those pages are published. Do not treat excerpts in other pages as the complete approved biographies.
+Pre-publication release gates
+Charles verifies the Air Freight Section 03 four-step enquiry workflow.
+Charles confirms Air Charter booking steps, brokerage/operator relationships, medical evacuation scope and enquiry handling.
+Charles confirms the current formal GSA appointment scope, territory, representation authority and permissions for any names/logos.
+Charles confirms Flight Support airport coverage, providers, permit coordination and operating hours.
+Charles confirms Aircraft Leasing sourcing/mandate model and leasing products legitimately offered.
+Charles confirms Transport Consultancy available expertise, scope and deliverables.
+Confirm each service form recipient, security, validation, privacy notice, retention policy and consent approach.
+Confirm historic 2023–2025 figures appear only with reporting-period qualification, not as guarantees or current routes.
+Developer tests internal/anchor links, mobile, accessibility, page SEO, canonical tags, sitemap, forms, anti-spam and event tracking.
+Obtain Charles’s written sign-off and developer test evidence before changing production pages.
+Source document register
+Homepage — seven locked sections — Long_Wing_Express_Homepage_Developer_Handover.docx
+Air Freight — six locked sections — Long_Wing_Express_Air_Freight_Developer_Handover.docx
+Air Charter — six locked sections — Long_Wing_Express_Air_Charter_Developer_Handover.docx
+GSA, Flight Support, Aircraft Leasing, Transport Consultancy — approved editorial baselines — Long_Wing_Express_Four_Remaining_Service_Pages_Developer_Handover.docx
+Homepage — seven locked sections
+SOURCE COPY BELOW — REPRODUCED FROM EXISTING HANDOVER FILE
+LONG WING EXPRESS
+HOMEPAGE — FINAL DEVELOPER HANDOVER
+Approved copy • SEO • Supporting evidence • Conversion • Build requirements
+Status: All seven sections approved and locked | Prepared 8 October 2026
+Website: https://www.longwingexpress.com/
+Implementation authority
+COPY LOCK: The public-facing copy under Sections 01–07 below is reproduced from the approved conversation drafts. Do not rewrite, add claims, or substitute earlier alternatives. Technical notes and requirements are separate from public-facing copy.
+Fact boundary: Historical cargo figures refer to documented 2023–2025 activity, not guaranteed service, active routes, airline appointments, or future capacity. Client names and airline logos require separate publication permission.
+Page-level SEO — locked with Section 01
+Page URL
+https://www.longwingexpress.com/
+SEO title
+Air Freight & Logistics Services in Kenya | Long Wing Express
+Meta description
+Air freight and logistics services in Kenya for commercial, urgent and specialised cargo. Explore cargo solutions and request a quote from Long Wing Express.
+Primary keyword target
+air freight services Kenya
+Secondary keywords
+air cargo Kenya; air freight Nairobi; international air cargo services
+Heading hierarchy
+Exactly one H1 in Section 01; each other section uses H2, with H3 subheads as specified.
+Canonical
+Homepage canonical should reference the chosen production homepage URL; developer verify redirects and trailing slash.
+Tracking
+Use events listed below; no customer personal information in analytics payloads.
+APPROVED PUBLIC-FACING HOMEPAGE COPY
+01 — HERO
+EYEBROW: AIR FREIGHT & LOGISTICS SERVICES IN KENYA
+Your Cargo Has a Destination. Your Business Has a Deadline.
+Air Cargo Solutions for Businesses That Depend on Delivering.
+From commercial shipments to urgent and specialised cargo, Long Wing Express helps businesses, freight forwarders, and organisations coordinate air freight and logistics across Africa and beyond.
+[Request a Freight Quote]     [Explore Freight Services]
+Cargo Solutions Everywhere.
+02 — FREIGHT SOLUTIONS
+Our Freight Solutions
+Different Cargo. Different Requirements. The Right Freight Solution Matters.
+From routine commercial shipments to cargo that requires special handling, Long Wing Express offers air freight solutions suited to different transportation needs.
+General Air Freight
+Moving commercial goods across borders? Explore air freight options for imports, exports, and regular business shipments.
+Temperature-Sensitive Cargo
+For perishables, pharmaceuticals, and other shipments requiring controlled conditions and careful handling.
+Oversized & Specialised Cargo
+Large equipment, mining cargo, live animals, and unconventional shipments need more than standard freight arrangements.
+Urgent & AOG Shipments
+When aircraft spare parts or other time-sensitive cargo need to move, discuss your requirements with our team.
+Support Beyond Air Freight
+Air transport is only part of the journey. We also offer customs facilitation, warehousing and distribution, temperature-controlled logistics, and road feeder services.
+[Explore Air Freight Services]
+03 — WHY LONG WING EXPRESS
+Why Long Wing Express
+Freight Experience You Can Trace Beyond the Promise.
+When you choose a freight company, you're trusting its team with more than a shipment.
+You're trusting its experience, its understanding of your requirements, and its ability to help you navigate the practical demands of moving cargo.
+Here's what our record demonstrates.
+01 — Experience Built Through Real Cargo Operations
+Our operational records show sustained cargo activity and significant growth between 2023 and 2025.
+That experience forms part of the knowledge we bring to conversations about your freight requirements.
+02 — Relationships That Extend Beyond a Single Shipment
+Our cargo records include customers who have worked with us across multiple reporting years.
+We understand that repeat business comes with continued responsibility.
+03 — Experience Across African and International Destinations
+Our documented shipment history includes cargo movements involving destinations across Africa and beyond.
+Every route has its own requirements. Understanding where your cargo needs to go is where the conversation begins.
+[Discover Our Company]
+04 — OUR TRACK RECORD
+Our Track Record
+Our Experience Is Documented in the Cargo We've Moved.
+Since 2023, Long Wing Express has expanded its cargo operations, recording year-on-year growth in freight volume.
+Here's what our 2023–2025 operational records show.
+589.39 Tonnes
+Documented cargo volume between 2023 and 2025.
+665% Growth
+Approximate increase in annual cargo volume from 2023 to 2025.
+316.37 Tonnes
+Cargo volume recorded in 2025 alone.
+Source: Long Wing Express Cargo Performance Report, 2023–2025.
+Figures represent historical cargo activity, not guaranteed delivery performance or future capacity.
+05 — DESTINATIONS & CARGO EXPERIENCE
+Destinations & Cargo Experience
+From Nairobi to Destinations Across Africa and Beyond.
+Our cargo records include shipments involving major African markets and international destinations.
+Between 2023 and 2025, Long Wing Express recorded cargo movements from Nairobi to destinations including:
+Port Sudan, Sudan
+Juba, South Sudan
+Mogadishu, Somalia
+N'Djamena, Chad
+Bangkok, Thailand
+Need to move cargo to one of these destinations or somewhere else?
+Tell us the origin, destination, and shipment requirements so our team can assess the available options.
+[Enquire About Your Destination]
+Destinations shown reflect historical cargo movements, not guaranteed current routes or flight schedules.
+06 — AVIATION SOLUTIONS
+Aviation Solutions
+Beyond Cargo. Aviation Solutions for Operators and Businesses.
+Moving freight is one part of our work. Long Wing Express also supports airlines, aircraft operators, and organisations with commercial representation, aircraft arrangements, and aviation services.
+Airline Representation (GSA)
+Sales representation, market development, and commercial support for airlines seeking opportunities in new or existing markets.
+Air Charter
+Charter arrangements for passenger, private, humanitarian, and other specialised aviation requirements.
+Flight Support
+Ground handling coordination, fueling support, and assistance with operational and regulatory requirements.
+Aircraft Leasing & Transport Consultancy
+Aircraft leasing arrangements and advisory services covering fleet decisions, transport operations, and logistics planning.
+[Explore Aviation Solutions]
+07 — REQUEST A FREIGHT QUOTE
+Request a Freight Quote
+What Needs to Move?
+Tell us what you're shipping, where it's going, and when you need it there.
+Share the details below so our cargo team can review your requirements and advise on the next step.
+FORM TITLE: Request an Air Freight Quote
+FIELDS:
+• Company / Organisation
+• Full Name *
+• Business Email *
+• Phone Number
+• Origin *
+• Destination *
+• Cargo Description *
+• Estimated Weight (kg) *
+• Dimensions (optional)
+• Preferred Shipping Date (optional)
+• Special Handling or Other Requirements
+Fields marked with an asterisk are required.
+PRIVACY CHECKBOX:
+I agree to be contacted about this quotation request and acknowledge that my information will be handled according to the company's privacy notice.
+SUBMIT BUTTON:
+Submit Freight Enquiry
+ALTERNATIVE CONTACT:
+Prefer to speak with our cargo team?
+Email: Cargo@longwingexpress.com
+Phone: +254 733 444 775/4
+Successful submission message
+Your Freight Enquiry Has Been Received.
+Thank you for contacting Long Wing Express.
+Our cargo team will review your shipment details and contact you using the information provided.
+If your shipment is urgent, please call +254 733 444 775/4.
+Submission failure message
+We Couldn't Send Your Enquiry.
+Please try again. If the problem continues, contact our cargo team directly at Cargo@longwingexpress.com or +254 733 444 775/4.
+Form consent and privacy
+Link the words "privacy notice" to the company's published privacy policy. The policy and consent wording must be reviewed for compliance before launch.
+DEVELOPER IMPLEMENTATION SPECIFICATIONS
+01 Hero
+ID
+homepage hero
+Markup
+Eyebrow; unique H1; supporting heading styled as paragraph; descriptive paragraph.
+Primary CTA
+Request a Freight Quote → #request-quote
+Secondary CTA
+Explore Freight Services → existing Air Freight page (/airfreight.html)
+Images
+Use only authentic approved photograph; alt text must accurately describe actual image; responsive, performant.
+UI
+Prioritise copy and CTA visibility, contrast, mobile layout; test keyboard focus.
+02 Freight Solutions
+ID
+#freight-solutions
+Markup
+One H2 and five H3s; four main categories in 2-column desktop / 1-column mobile grid; support services below.
+CTA
+Explore Air Freight Services → existing /airfreight.html; avoid unnecessary URL change.
+Images
+Company-approved or licensed images, image-accurate alt text; avoid decorative image overload.
+Constraint
+Do not add new promises, quote buttons per category or expanded FAQs.
+03 Why Long Wing Express
+ID
+#why-long-wing-express
+Markup
+One H2 and three H3 blocks; readable stacked mobile layout.
+CTA
+Discover Our Company → existing About Us page.
+Constraint
+No invented reviews, certificates or numbers; preserve numeric proof for Section 04.
+04 Our Track Record
+ID
+#our-track-record
+Markup
+One H2; three statistics in row on desktop and stacked on mobile; indexable HTML.
+Proof
+589.39 tonnes 2023–2025; approximately 665% annual-volume growth 2023–2025; 316.37 tonnes in 2025.
+Source
+Visible Long Wing Express Cargo Performance Report, 2023–2025 attribution and historical-performance qualification.
+Constraint
+No additional CTA, animations, new totals, client logos or implied revenue growth.
+05 Destinations
+ID
+#cargo-destinations
+Markup
+One H2; five city/country examples as text in compact responsive layout.
+CTA
+Enquire About Your Destination → #request-quote
+Event
+destination_quote_click
+Constraint
+Historical only, no live schedules or invented route finder; no direct-route guarantee.
+06 Aviation Solutions
+ID
+#aviation-solutions
+Markup
+One H2 and four H3 blocks; compact 2-column desktop / 1-column mobile.
+CTA
+Explore Aviation Solutions → existing /solutions.html
+Event
+aviation_solutions_click
+Constraint
+Ensure /solutions.html links to five aviation offerings. Do not route to freight quotation form or add unverified partner logos.
+07 Freight Quote
+ID
+#request-quote
+Markup
+One H2: What Needs to Move?; H3 form title, semantic labels and accessible validation.
+Required fields
+Full name, business email, origin, destination, cargo description, positive weight (kg), privacy consent.
+Optional fields
+Company, phone, dimensions, preferred future shipping date, special requirements.
+Submit
+Submit Freight Enquiry; disable repeated submit while processing; show success only after server acceptance.
+Delivery
+Confirm recipient Cargo@longwingexpress.com; secure server-side acceptance, validation, abuse controls and storage or authorised forwarding.
+Customer confirmation
+Show approved success/failure messaging; preserve input on error; recommended acknowledgement email with inquiry reference.
+Tracking
+freight_quote_start; freight_quote_submit on successful acceptance; freight_quote_error on failed submission; freight_email_click; freight_phone_click.
+Privacy
+Link valid policy, review Kenyan data-protection compliance, minimise analytics payloads, secure access and retention.
+Tracking and functional test plan
+Primary goal
+Successful freight enquiry submissions; report qualified inquiries and booked cargo as separate downstream measures.
+Source attribution
+Capture which homepage CTA led to the form without logging form contents to analytics.
+Submission tests
+Required/optional fields, invalid email, nonpositive weight, missing consent, future-date behaviour, double-click, server failure, spam and mobile keyboards.
+Infrastructure checks
+HTTPS, form endpoint, deliverability, inbox owner, spam controls, data storage/access, analytics consent configuration.
+SEO checks
+Correct single H1, title and meta, internal links, mobile rendering, indexable copy, valid canonicals, accessibility, image alt text.
+Evidence register: authorised historical report
+589.39 tonnes
+589,393.86 kg documented cargo across 2023–2025; display approved 589.39 tonnes.
+665%
+Approximate annual cargo-volume increase between 2023 and 2025, not revenue growth.
+316.37 tonnes
+316,372.95 kg documented in 2025.
+Repeat customers
+Some customer names appear in multiple annual datasets; does not establish a retention rate.
+Historical destinations
+Recorded movements from Nairobi toward PZU, JUB, MGQ, NDJ, BKK; not a current flight timetable.
+Do not infer
+49 route entries ≠ 49 currently scheduled routes; nine airline entries ≠ nine formal partners; never add on-time rate or satisfaction figures.
+Source document: Long_Wing_Express_Three_Year_Performance_Report_2023_2025.pdf, prepared for Charles Simiyu; internal statistics for 2023, 2024 and 2025. The client has approved public use of the selected historical performance figures, according to the content approver.
+Prelaunch ownership
+Content owner
+Provide the locked copy and confirm exact written approvals for any additional proof or names.
+Charles / LWE team
+Confirm active cargo capabilities, recipient mailbox, privacy notice, follow-up workflow and any externally named relationships.
+Developer
+Implement page, SEO metadata, responsive layout, form processing, anti-abuse/privacy requirements, analytics and full QA.
+Launch gate
+Do not call website implementation complete until live functionality and tracking are tested; no copy changes without owner approval.
+Air Freight — six locked sections
+SOURCE COPY BELOW — REPRODUCED FROM EXISTING HANDOVER FILE
+LONG WING EXPRESS
+AIR FREIGHT SERVICE PAGE | DEVELOPER HANDOVER
+Approved public-facing copy • SEO • Conversion • Evidence • Implementation
+Editorial status: All six sections locked. Publication hold: Section 03 operational workflow requires Charles Simiyu’s confirmation.
+Publication control
+LOCKED: Do not rewrite any customer-facing copy below. The four operational steps in Section 03 are approved editorially but MUST NOT be published until Charles confirms they match the company’s actual process. Technical implementation, form submission and tracking also require testing.
+PART A — APPROVED PUBLIC WEBSITE COPY
+Only this Part A is customer-facing copy. Square-bracketed items are buttons. Content labels and editorial notes elsewhere in the document must not be published.
+SECTION 01 — HERO
+AIR FREIGHT SERVICES / NAIROBI, KENYA
+Air Freight Solutions Built Around Your Cargo Requirements.
+From Commercial Shipments to Specialised Cargo.
+No two shipments come with the same requirements.
+Whether you're moving commercial goods, perishables, pharmaceuticals, urgent aircraft spare parts, or oversized cargo, Long Wing Express helps you assess suitable air freight and logistics arrangements from Nairobi to destinations across Africa and beyond.
+[Request an Air Freight Quote]
+[Explore Cargo Solutions]
+Long Wing Express Limited · Cargo Solutions Everywhere
+SECTION 02 — CARGO SOLUTIONS
+What Are You Shipping?
+Different cargo comes with different handling, documentation, and transportation requirements. Explore the types of shipments we support and speak to our team about suitable air freight arrangements.
+01 — General & Commercial Cargo
+Moving inventory, finished products, equipment, or other commercial goods?
+We help importers, exporters, and freight forwarders explore air freight arrangements based on their shipment's origin, destination, weight, dimensions, and preferred delivery schedule.
+02 — Perishables & Temperature-Sensitive Cargo
+Fresh produce, pharmaceuticals, and other temperature-sensitive shipments require particular attention to handling conditions.
+Tell us about your product, required temperature range, packaging, and destination so we can assess the available logistics arrangements.
+03 — Urgent & Aircraft-on-Ground (AOG) Cargo
+When an aircraft is grounded awaiting a replacement part, the consequences can extend across an entire operation.
+We support inquiries involving AOG spare parts and other urgent cargo, with transportation options assessed according to timing, routing, and available capacity.
+04 — Oversized, Industrial & Unconventional Cargo
+Some shipments require more planning than standard freight.
+From mining equipment to oversized and unconventional goods, we help customers assess transportation requirements based on cargo dimensions, weight, handling needs, and available options.
+05 — Live Animal Logistics
+Live-animal transportation comes with specific welfare, documentation, handling, and carrier requirements.
+Share the type of animal, intended route, and shipment details so our team can review the requirements and available arrangements.
+Supporting Your Cargo Beyond the Flight
+Our additional logistics services include customs facilitation, warehousing and distribution, temperature-controlled logistics, and road feeder services.
+Availability and service scope depend on the cargo and route.
+Not sure which solution fits your shipment?
+Tell our cargo team what needs to move.
+[Request an Air Freight Quote]
+SECTION 03 — HOW OUR FREIGHT PROCESS WORKS
+From Your First Enquiry to Cargo Movement.
+Every shipment begins with understanding what needs to move, where it's going, and what the journey requires.
+Here's how to get started with Long Wing Express.
+01 — Tell Us About Your Cargo
+Share the origin, destination, cargo description, weight, dimensions, and preferred shipping date. Let us know about any special handling requirements.
+02 — We Assess the Requirements
+Our cargo team reviews the shipment details and considers relevant routing, handling, documentation, and transportation requirements. We may request additional information before confirming available options.
+03 — Review Your Quotation and Arrangements
+Where a suitable option is available, we provide quotation details for your review, including the proposed services, applicable charges, and requirements for proceeding.
+04 — Confirm and Coordinate Your Shipment
+Once the quotation and arrangements are accepted, our team coordinates the agreed services and communicates the relevant next steps.
+Ready to discuss your shipment?
+Start with the cargo details. Our team can advise on the information needed to move forward.
+[Request an Air Freight Quote]
+SECTION 04 — OUR FREIGHT EXPERIENCE
+Three Years of Documented Cargo Growth.
+Long Wing Express's cargo operations have grown substantially since 2023. Our annual records show how freight volume increased as the company developed its cargo business.
+Annual Documented Cargo Volume
+2023 — 41.35 tonnes
+2024 — 231.67 tonnes
+2025 — 316.37 tonnes
+What the Records Demonstrate
+Annual cargo volume increased across three consecutive reporting years. The company's records also show a broader mix of customer accounts, airlines used, and destinations represented in cargo activity.
+Source: Long Wing Express Cargo Performance Report, 2023–2025.
+Historical operational performance. Figures are not a measure of delivery punctuality or future capacity.
+SECTION 05 — FREQUENTLY ASKED QUESTIONS
+Questions Before You Ship?
+The right information at the beginning can help avoid unnecessary complications later. Here are answers to common air freight questions.
+1. How much does air freight cost?
+Air freight costs depend on the origin, destination, cargo weight and dimensions, shipment type, and available transportation options. Special handling, documentation, and other services may affect the final quotation.
+Share your shipment details with our cargo team for a quote.
+2. What information do I need to request a freight quote?
+Provide the cargo description, origin, destination, weight, dimensions, and preferred shipping date.
+For specialised cargo, include relevant handling or regulatory requirements. Our team may request additional details before preparing a quotation.
+3. How long will my air freight shipment take?
+Transit times depend on the route, airline schedules, cargo requirements, available capacity, and any customs or handling processes involved.
+Our team can discuss estimated timelines after reviewing your shipment details.
+4. Can Long Wing Express assist with customs documentation?
+Yes. We offer customs facilitation, including guidance on clearance processes, regulatory requirements, and assistance with customs documentation.
+The exact requirements depend on the goods and countries involved.
+5. Can you arrange transportation for pharmaceuticals, perishables, or oversized cargo?
+These are among the cargo categories covered by our air freight services.
+Acceptance and suitable arrangements depend on the shipment's handling requirements, dimensions, documentation, routing, and available capacity.
+Contact our team before making shipping commitments.
+6. Can I ship cargo to destinations outside Kenya?
+Long Wing Express has documented cargo experience involving destinations across Africa and beyond.
+Available arrangements vary by destination and shipment requirements. Tell us where your cargo needs to go so our team can assess the options.
+SECTION 06 — FINAL FREIGHT QUOTATION CTA
+Have Cargo Ready to Move?
+Tell us what you're shipping, where it needs to go, and your preferred shipping date.
+Our cargo team will review your requirements and discuss the available air freight options.
+[Request Your Freight Quote]
+Prefer to speak with our team?
+Cargo@longwingexpress.com
+PART B — PAGE-WIDE SEO SPECIFICATION
+Canonical URL
+https://www.longwingexpress.com/airfreight.html
+SEO title
+Air Freight Services in Kenya | Long Wing Express
+Meta description
+Explore air freight services from Nairobi for commercial, urgent and specialised cargo. Discuss your shipment requirements and request a quote.
+Primary keyword target
+air freight services Kenya
+Secondary targets
+air cargo Nairobi; international air freight Kenya; specialised air cargo; air freight quotation
+Page H1
+Air Freight Solutions Built Around Your Cargo Requirements.
+Canonical / indexing
+Self-referencing canonical provided URL remains chosen indexable version; include URL in XML sitemap
+Breadcrumb
+Home → Air Freight
+Structured data
+Accurate Service and BreadcrumbList where appropriate; do not invent prices, ratings or guarantees.
+Heading and anchor map
+Section 01
+H1: Air Freight Solutions Built Around Your Cargo Requirements. (supporting line styled as body text)
+Section 02 | #cargo-solutions
+H2 What Are You Shipping?; five category H3s and Supporting Your Cargo Beyond the Flight H3
+Section 03 | #how-air-freight-works
+H2 From Your First Enquiry to Cargo Movement.; four process H3s
+Section 04 | #freight-experience
+H2 Three Years of Documented Cargo Growth.; H3 What the Records Demonstrate
+Section 05 | #air-freight-faqs
+H2 Questions Before You Ship?; six FAQ H3s
+Section 06 | #request-freight-quote
+H2 Have Cargo Ready to Move?
+PART C — CTAs AND CONVERSION TRACKING
+Hero primary
+Request an Air Freight Quote → https://www.longwingexpress.com/#request-quote | airfreight_hero_quote_click
+Hero secondary
+Explore Cargo Solutions → #cargo-solutions | airfreight_hero_services_click
+Cargo Solutions CTA
+Request an Air Freight Quote → https://www.longwingexpress.com/#request-quote | airfreight_cargo_quote_click
+Freight Process CTA
+Request an Air Freight Quote → https://www.longwingexpress.com/#request-quote | airfreight_process_quote_click
+Freight Experience
+No CTA
+FAQ section
+No CTA
+Final primary CTA
+Request Your Freight Quote → https://www.longwingexpress.com/#request-quote | airfreight_final_quote_click
+Final email
+Cargo@longwingexpress.com → mailto:Cargo@longwingexpress.com | airfreight_final_email_click
+Actual conversion
+freight_quote_submit only after confirmed server acceptance of homepage form submission
+Preserve source page and CTA placement when navigating to the homepage quote form. Do not send personal information or shipment details to analytics. Avoid duplicate form implementations: the approved homepage quotation form is the sole form.
+PART D — EVIDENCE AND QUALIFICATIONS
+Source
+Long Wing Express Three-Year Cargo Performance & Growth Report (2023–2025), prepared for Charles Simiyu.
+2023 documented volume
+41,353.40 kg / 41.35 tonnes
+2024 documented volume
+231,667.51 kg / 231.67 tonnes
+2025 documented volume
+316,372.95 kg / 316.37 tonnes
+Claim boundary
+Cargo-volume growth is not evidence of on-time performance, revenue growth or future capacity.
+Customer / airline / route records
+Entries do not establish unique lifetime customers, airline appointments or scheduled routes.
+Specialised cargo
+Published website lists these service types; do not invent temperature certifications, aircraft availability, permits, handling facilities or guaranteed acceptance.
+Chart implementation — Section 04
+Three static bars for 2023, 2024, and 2025; values 41.35, 231.67 and 316.37 tonnes.
+Start the numerical axis at zero; do not exaggerate differences.
+Show exact rounded value labels; provide accessible text alternative or tabular data.
+Keep the reporting period, report attribution, and disclaimer visible; no animation required.
+PART E — DEVELOPER ACCEPTANCE CHECKLIST
+Implement all six sections in the locked order with the exact approved customer-facing wording.
+Do not publish Section 03 until Charles confirms all four steps reflect the actual operational workflow.
+Keep one H1 per service page; semantic H2/H3 levels as listed.
+Maintain mobile accessibility and keyboard-operable CTA links; use legible responsive layouts.
+Use approved authentic cargo photography only if needed; accurate alt text, optimised image sizing/loading.
+Ensure anchor links work and that the homepage freight quotation form accepts visitors arriving from this page.
+Preserve the agreed source attribution and historical reporting qualifications.
+Do not add duplicated forms, invented guarantees, unverified partner logos or certifications.
+Verify metadata, canonical, sitemap, indexing directives and structured-data validity.
+Test link destinations, form-success tracking, email action, analytics source attribution and mobile behaviour.
+PART F — RELEASE GATE
+Editorial copy: APPROVED AND LOCKED — Sections 01 through 06.
+Operational accuracy: PENDING — Charles Simiyu must confirm the exact four-step process in Section 03 before publication.
+Engineering: PENDING — developer must implement and verify links, form destination, server confirmation, analytics, accessibility and SEO.
+Scope protection: No further creative rewrite is authorised as part of implementation; factual or operational corrections require explicit approval.
+Air Charter — six locked sections
+SOURCE COPY BELOW — REPRODUCED FROM EXISTING HANDOVER FILE
+LONG WING EXPRESS
+AIR CHARTER SERVICE PAGE
+Developer Handover · Consolidated approved copy and implementation instructions
+Page: https://www.longwingexpress.com/aircharter.html
+Editorial status: ALL SIX SECTIONS LOCKED · Operational approvals remain pending
+PRE-PUBLICATION HOLD — CHARLES SIMIYU
+Do not publish the Air Charter page as fully operationally approved until Charles confirms the following. Editorial lock does not constitute operational verification.
+Section 02: Verify actual charter categories available directly or through partners; particularly medical evacuation operators, medical personnel/equipment and relevant permissions.
+Section 03: Confirm all four steps match the real charter enquiry, aircraft/route assessment, proposal, acceptance and coordination procedure.
+Section 04: Confirm charter brokerage model, operator relationships and division of flight responsibilities; no implied fleet ownership.
+Section 05: Confirm medical evacuation FAQ and actual booking/proposal conditions; remove the medical evacuation FAQ if capability cannot be adequately verified.
+Section 06: Confirm owner of charter enquiries, authorised routing mailbox/phone, emergency-channel language, privacy notice, retention policy and actual handling workflow.
+Section 01/02: Confirm that advertised charter categories reflect current availability of arrangements; do not promise specific aircraft or routes.
+PAGE-WIDE SEO — LOCKED SECTION 01
+Canonical page URL
+https://www.longwingexpress.com/aircharter.html
+SEO title
+Air Charter Services in Kenya | Long Wing Express
+Meta description
+Explore private, passenger, emergency and humanitarian air charter arrangements from Kenya. Discuss your flight requirements with Long Wing Express.
+Primary target
+Air charter services Kenya
+Secondary context
+Aircraft charter Kenya; private air charter Nairobi; passenger charter services; humanitarian air charter
+H1
+Aircraft Charter Solutions for Your Travel and Operational Needs.
+Breadcrumb
+Home → Air Charter
+Indexing
+Indexable, self-referencing canonical, included in XML sitemap
+Schema
+Accurate Service and BreadcrumbList if applicable; no unverified certification, rating or FAQ rich-result promises
+Correct the existing generic Contact Us browser title. Maintain one H1. All six sections use the approved heading hierarchy. No non-approved copy, performance claims or fleet imagery.
+SECTION 01 — HERO
+LOCKED PUBLIC-FACING COPY — Section 01
+AIR CHARTER SERVICES / NAIROBI, KENYA
+Aircraft Charter Solutions for Your Travel and Operational Needs.
+Private, Passenger, Emergency & Humanitarian Charter Arrangements.
+Some journeys need more flexibility than scheduled flights can offer.
+Long Wing Express helps individuals, businesses, governments, and organisations explore aircraft charter options based on their destination, travel requirements, passenger needs, and operational circumstances.
+[Request an Air Charter Quote]
+[Explore Charter Options]
+Long Wing Express Limited · Cargo Solutions Everywhere
+Implementation — Section 01
+Primary CTA
+Request an Air Charter Quote → #charter-enquiry
+Secondary CTA
+Explore Charter Options → #charter-options
+Tracking
+aircharter_hero_quote_click; aircharter_hero_options_click
+Imagery
+Approved genuine aviation imagery only. Alt text accurately describes displayed photograph; do not imply ownership of aircraft.
+Safety/accuracy
+Do not suggest aircraft availability, operator certification, medical capabilities or guaranteed departure.
+SECTION 02 — CHARTER OPTIONS
+LOCKED PUBLIC-FACING COPY — Section 02
+What Kind of Flight Do You Need?
+Different journeys require different aircraft arrangements. Whether you're planning group travel or coordinating an urgent operation, the right charter starts with understanding your requirements.
+01 — Passenger & Group Charters
+Travelling with a team, delegation, or organised group?
+Explore charter arrangements based on your passenger numbers, destination, preferred dates, and travel requirements.
+02 — Private & Executive Charters
+Some journeys require greater privacy, scheduling flexibility, or specific travel arrangements.
+We help individuals, businesses, and official delegations explore private aircraft charter options suited to their requirements.
+03 — Emergency & Specialised Charters
+Urgent situations can require aircraft arrangements outside normal travel planning.
+Share the nature of the requirement, destination, timing, and operational considerations so our team can assess available charter options.
+Medical evacuation inquiries require separate confirmation of appropriately equipped operators, medical personnel, and permissions.
+04 — Humanitarian Charters
+Moving personnel or coordinating humanitarian operations can involve demanding schedules, destinations, and logistical conditions.
+We support inquiries for humanitarian charter arrangements, with flight options assessed against the mission requirements and applicable operating conditions.
+Have a specific charter requirement?
+Tell us where you need to fly, who or what needs to be transported, and your preferred timing.
+[Request an Air Charter Quote]
+Implementation — Section 02
+Section ID
+#charter-options
+Heading structure
+One H2 (“What Kind of Flight Do You Need?”), four category H3 headings in rendered HTML
+CTA
+Request an Air Charter Quote → #charter-enquiry
+Tracking
+aircharter_options_quote_click
+SEO context
+Passenger charter Kenya; private aircraft charter; emergency air charter; humanitarian charter flights
+Safety/accuracy
+Medical evacuation qualification remains visible; do not claim fleet ownership, medical certifications, fixed capacity or guaranteed availability.
+SECTION 03 — HOW OUR CHARTER PROCESS WORKS
+LOCKED PUBLIC-FACING COPY — Section 03
+From Your Charter Enquiry to Flight Arrangements.
+Every charter request begins with understanding the journey, the people or cargo involved, and the operating requirements.
+Here's how to get started.
+01 — Tell Us About Your Charter Requirements
+Share your departure point, destination, preferred travel dates, passenger numbers or cargo details, and any special requirements.
+02 — We Assess the Available Options
+Our team reviews your request against relevant aircraft options, routing, scheduling, and operational requirements. Additional information may be needed before a suitable arrangement can be proposed.
+03 — Review the Charter Proposal
+Where a suitable arrangement is available, we share the proposed charter details, applicable costs, and conditions for your consideration.
+04 — Confirm Your Arrangements
+Once the proposal is accepted and the necessary requirements are satisfied, our team coordinates the agreed charter arrangements and communicates the next steps.
+Planning a charter flight?
+Share the journey details so our team can assess suitable arrangements.
+[Request an Air Charter Quote]
+Implementation — Section 03
+Section ID
+#charter-process
+Heading structure
+One H2, four numbered H3 step headings
+CTA
+Request an Air Charter Quote → #charter-enquiry
+Tracking
+aircharter_process_quote_click
+SEO context
+Aircraft charter enquiry; charter quotation; flight arrangements; charter booking requirements
+Publication gate
+Charles must confirm the actual four-step charter workflow; do not suggest inquiry = booking or guarantee aircraft availability.
+SECTION 04 — OUR AVIATION EXPERIENCE
+LOCKED PUBLIC-FACING COPY — Section 04
+Aviation Experience Behind Every Charter Conversation.
+Aircraft charter involves more than choosing a departure date. Routes, aircraft suitability, passenger or cargo requirements, and operational conditions all influence what's possible.
+Long Wing Express is founded and led by Charles Simiyu, who brings more than 25 years of experience in aviation, cargo, and logistics.
+As a charter services provider, we help customers explore aircraft arrangements based on their individual requirements, with availability and operating conditions assessed before any commitment is made.
+Led by Industry Experience
+More than 25 years of aviation and logistics experience at founder level.
+Requirements Before Commitments
+Aircraft suitability, routing, timing, and operational needs must be assessed before arrangements are confirmed.
+Clear About Charter Arrangements
+Proposed flights remain subject to available aircraft, qualified operators, applicable permissions, and agreed terms.
+Charles Simiyu · Founder & CEO, Long Wing Express Limited
+Implementation — Section 04
+Section ID
+#aviation-experience
+Heading structure
+One H2 and three H3 headings
+CTA
+None
+Imagery
+Only approved portrait of Charles; alt: Charles Simiyu, Founder and CEO of Long Wing Express Limited
+Accuracy
+Do not use air freight volume as charter evidence, invent charter counts, operator agreements, fleet ownership or certifications.
+Publication gate
+Charles to confirm exact brokerage and operator arrangements.
+SECTION 05 — FREQUENTLY ASKED QUESTIONS
+LOCKED PUBLIC-FACING COPY — Section 05
+Questions Before You Charter an Aircraft?
+Aircraft charter arrangements depend on the journey, aircraft requirements, and operating conditions. Here's what to consider before requesting a quotation.
+1. How much does it cost to charter an aircraft?
+Charter costs depend on the aircraft required, route, travel dates, passenger or cargo requirements, and applicable operating charges. Additional services may also affect the price.
+Share your requirements with our team so the available arrangements and associated costs can be assessed.
+2. How is the right aircraft selected for my charter?
+Aircraft suitability depends on passenger numbers or cargo specifications, route distance, airport conditions, and the nature of the journey.
+Our team can review your requirements and discuss suitable options, subject to operator and aircraft availability.
+3. Can I charter an aircraft to a destination outside Kenya?
+You can submit an inquiry for international charter arrangements.
+Feasibility depends on the destination, available operators, aircraft suitability, airport access, and applicable aviation permissions. Not every destination or route will be available.
+4. Can I request specific departure dates or a customised itinerary?
+Yes. You can include preferred departure times, travel dates, destinations, and itinerary requirements in your inquiry.
+Requested arrangements are subject to aircraft availability, operational feasibility, and applicable approvals.
+5. Can you assist with urgent or medical evacuation charter requests?
+Long Wing Express advertises emergency and medical evacuation charter arrangements. Such requests require individual assessment.
+Any medical evacuation would depend on confirmation of an appropriately authorised aircraft operator, medical personnel, equipment, and necessary permissions. Availability must be verified before commitments are made.
+6. Does requesting a charter quotation confirm my flight?
+No. A quotation request begins the assessment process and does not reserve an aircraft or confirm a departure.
+Any booking is subject to a suitable proposal, acceptance of the applicable terms, availability, and completion of required arrangements.
+Implementation — Section 05
+Section ID
+#air-charter-faqs
+Heading structure
+One H2 and six H3 question headings
+CTA
+None; next section contains enquiry form
+SEO context
+Aircraft charter costs; international charters; private charter itinerary; emergency charter; charter booking
+FAQ structured data
+Optional; must match visible content; no commercial FAQ rich-result promise
+Publication gate
+Charles must approve medical evacuation answer and actual booking terms. If capability cannot be verified, remove FAQ #5 rather than publishing an unsupported capability.
+SECTION 06 — DEDICATED AIR CHARTER INQUIRY FORM
+LOCKED PUBLIC-FACING COPY — Section 06
+Tell Us About Your Flight Requirements.
+Whether you're planning passenger travel, a private charter, or a specialised operation, start by sharing the details of your request.
+Our aviation team will review your requirements and discuss suitable charter arrangements, subject to aircraft availability and operational feasibility.
+Request Details
+Select the type of charter you need, provide your route and preferred dates, and tell us about any special requirements.
+[Submit Charter Enquiry]
+Submitting an enquiry does not reserve an aircraft or confirm a flight.
+Prefer to speak with our team?
+Email: Cargo@longwingexpress.com
+Phone: +254 733 444 775/4
+Exact required input labels and dynamic rules
+Charter type — Required
+Passenger / Group; Private / Executive; Emergency / Specialised; Humanitarian
+Full name — Required
+Text; sensible length limit
+Organisation — Optional
+Text
+Email — Required
+Validate address server-side
+Phone — Optional
+International format accepted
+Departure point — Required
+Airport or city
+Destination — Required
+Airport or city
+Preferred departure date — Optional
+Date; validation required
+Number of passengers — Conditional required
+Passenger or Private only; positive whole number
+Nature of charter request — Conditional required
+Emergency only; do not collect sensitive patient information
+Mission and passenger or cargo requirements — Conditional required
+Humanitarian only
+Additional requirements — Optional
+Free text: timing, return journey, accessibility/operations
+Privacy acknowledgement — Required
+I agree to be contacted about my charter enquiry and acknowledge the company’s privacy notice.
+Conditional behavior: Clear previously entered irrelevant fields when a charter type is changed. Never forward hidden stale values. Use server-side validation and least-privilege access. For emergency requests clearly state the form is not an emergency response channel.
+LOCKED SUCCESS STATE — copy
+Your Charter Enquiry Has Been Received.
+Thank you for contacting Long Wing Express.
+Our aviation team will review your request and contact you using the information provided.
+Your enquiry reference: [generated reference]
+This acknowledgement does not confirm aircraft availability or a flight booking.
+LOCKED FAILURE STATE — copy
+We Couldn't Send Your Enquiry.
+Please try again. If the problem continues, contact us at Cargo@longwingexpress.com or +254 733 444 775/4.
+Your flight arrangements have not been confirmed.
+Implementation — Section 06
+Section ID
+#charter-enquiry
+Form heading
+H2: Tell Us About Your Flight Requirements.
+Main button
+Submit Charter Enquiry
+Contact links
+mailto:Cargo@longwingexpress.com; phone to be implemented with Charles-confirmed dialable number
+Events
+aircharter_form_start; aircharter_form_submit; aircharter_form_error; aircharter_email_click; aircharter_phone_click
+Conversion measurement
+Count successful acceptance by server only. Preserve referring section and traffic source. Never send PII or mission narratives to analytics.
+Reliability
+Loading state; double-submit prevention; retain user inputs on failure; unique reference; authorised notification and acknowledgement.
+Security/privacy
+HTTPS; server validation; spam and rate limits; published privacy notice; retention/access policy; avoid patient clinical details; secure alternatives for medical materials.
+Publication gate
+Charles confirms form owner, mailbox, phone representation, privacy handling, emergency-channel wording and approval rules.
+INTEGRATION & ACCEPTANCE TESTS
+Desktop/mobile: H1 only in hero; each section has specified ID; headings have correct semantic hierarchy.
+Hero and Sections 02/03 buttons all lead to #charter-enquiry; Explore Charter Options leads to #charter-options.
+Sections 04 and 05 have no added quote CTAs.
+Switch through all four charter types; irrelevant conditional inputs do not submit; required fields validate client- and server-side.
+Verify success only when backend accepts inquiry; verify failure/retry preserves entries; verify reference number and correct email routing.
+Verify emergency request does not solicit medical details and displays non-emergency channel warning.
+Check privacy notice and opt-in, authorised data access, retention controls, anti-spam, and mobile keyboard behavior.
+Check analytics events fire once and never disclose names, phone numbers, emails, patient or mission descriptions.
+Verify correct Air Charter title and meta description, one H1, self-canonical, sitemap and search indexing.
+Obtain Charles’s operational sign-offs before publication, especially medical evacuation FAQ and charter procedures.
+GSA, Flight Support, Aircraft Leasing, Transport Consultancy — approved editorial baselines
+SOURCE COPY BELOW — REPRODUCED FROM EXISTING HANDOVER FILE
+LONG WING EXPRESS LIMITED
+Four Remaining Service Pages
+Consolidated Website Copy & Developer Handover · 8 October 2026
+GSA · Flight Support · Aircraft Leasing · Transport Consultancy
+Approval status
+Approved as the EDITORIAL BASELINE by the client. This does not mean Charles has verified operating scope, authorisations or capacity. Do not publish unverified claims before documented operational sign-off.
+Copy handling
+Section A of each page reproduces the approved draft copy verbatim in wording and sequence. Heading typography is implementation-only. The SEO, form and event specifications follow the approved baseline. Avoid creative rewrites without a new approval.
+Publication gate
+Hold all four pages until the corresponding pre-publication checklist is signed off. Do not use customer or airline partner logos, invented case studies, guaranteed timings or claims of fleet ownership.
+General Sales Agent (GSA)
+STATUS: APPROVED EDITORIAL BASELINE · Operational verification required before publication
+A. Exact approved customer-facing copy
+GENERAL SALES AGENT SERVICES / KENYA
+Expand Your Airline's Market Presence in Kenya.
+Commercial Representation Built Around Your Airline's Priorities.
+Entering a market is one challenge. Building meaningful commercial relationships within it is another.
+Long Wing Express offers General Sales Agent (GSA) services for airlines seeking local commercial representation, stronger market engagement, and opportunities to develop their cargo business.
+We work with airlines to explore sales representation arrangements aligned with their commercial objectives and agreed appointment scope.
+[Discuss GSA Representation]
+[Explore Our GSA Services]
+GSA Services
+The Local Commercial Support Your Airline Needs.
+A successful agency arrangement begins with understanding the airline's network, available capacity, target customers, and commercial priorities.
+01 — Airline Sales Representation
+Engage with prospective cargo customers and freight partners through a locally coordinated sales approach.
+Representation activities are defined by the airline's agreement and authorised scope.
+02 — Market Development
+Explore opportunities to establish or expand commercial activity in Kenya and relevant regional markets.
+This may include identifying customer segments, assessing demand, and developing market-entry priorities.
+03 — Cargo Capacity Sales Support
+Available cargo capacity only creates commercial opportunity when the right customers know how to access it.
+We help airlines explore approaches to promoting capacity and developing demand within agreed commercial arrangements.
+04 — Customer & Trade Relationships
+Support communication and relationship development with freight forwarders, cargo customers, and other relevant stakeholders.
+05 — Commercial Market Intelligence
+Market decisions require an understanding of demand, customer requirements, and the competitive environment.
+We can discuss market research and commercial reporting arrangements suited to the airline's objectives.
+How a GSA Engagement Begins
+From Commercial Objectives to a Defined Representation Agreement.
+01 — Discuss Your Market Priorities
+Tell us about your airline, network, proposed market, available services, and commercial objectives.
+02 — Assess the Opportunity
+We review the proposed scope, target customers, market requirements, and potential representation model.
+03 — Agree on Responsibilities
+Where both parties identify a suitable opportunity, the proposed agreement establishes responsibilities, commercial terms, reporting, and authorised activities.
+04 — Begin the Agreed Engagement
+Following formal appointment, the parties coordinate the activities defined in the agreement.
+Commercial Representation Requires Clear Responsibilities.
+An airline needs to know who is authorised to represent it, which activities fall within the agreement, and how commercial performance will be reviewed.
+Long Wing Express approaches GSA enquiries by establishing these expectations before representation begins.
+Our company is founded and led by Charles Simiyu, who brings more than 25 years of experience in aviation, cargo, and logistics.
+A formal airline representation relationship, however, is established by an applicable appointment agreement, not by experience alone.
+Frequently Asked Questions
+What does a General Sales Agent do?
+A GSA represents an airline in an agreed market and carries out specific sales or commercial functions under the airline's authorisation. Responsibilities vary by contract.
+Does Long Wing Express provide cargo GSA services?
+Long Wing Express advertises airline GSA services, including cargo-related commercial representation. The exact services available depend on the proposed engagement and agreed scope.
+Can you help an airline enter the Kenyan market?
+Airlines may contact us to discuss market-entry and commercial representation requirements. Feasibility and responsibilities are assessed before an agreement is made.
+Can a GSA help sell unused cargo capacity?
+Capacity sales support may form part of a GSA engagement. The approach depends on the airline's network, available capacity, pricing authority, and commercial agreement.
+Does a GSA agreement mean you operate the airline's flights?
+No. Commercial representation does not, by itself, make the GSA an aircraft operator.
+How do we begin discussing an appointment?
+Share your airline's market objectives, proposed destinations or services, expected representation scope, and relevant contact information.
+Discuss GSA Representation
+Looking for an Airline Representation Partner in Kenya?
+Tell us about your airline, the market you're targeting, and the commercial support you're seeking.
+Our team can review your requirements and discuss whether a suitable representation arrangement can be explored.
+[Submit a GSA Enquiry]
+*An enquiry does not establish an airline appointment or agency agreement.*
+B. SEO & page architecture
+Existing URL
+https://www.longwingexpress.com/GSA.html
+SEO title
+Airline GSA Services in Kenya | Long Wing Express
+Meta description
+Explore airline General Sales Agent services in Kenya, including cargo sales representation, market development and commercial support.
+Primary keyword
+Airline GSA services Kenya
+Secondary terms
+General Sales Agent aviation, cargo GSA Kenya, airline sales representation
+H1
+Expand Your Airline's Market Presence in Kenya.
+Section anchors
+#gsa-services, #gsa-process, #gsa-experience, #gsa-faqs, #gsa-enquiry
+Primary CTA
+Discuss GSA Representation → #gsa-enquiry
+Secondary CTA
+Explore Our GSA Services → #gsa-services
+C. Lead form specification
+Name, airline/company, business email, role, proposed market, required representation services, description of commercial objectives, and privacy consent.
+D. Analytics specification
+gsa_hero_enquiry_click; gsa_form_start; gsa_form_submit; gsa_form_error
+E. Publication hold / verification required
+□ Confirm current formal GSA appointments, territories, contracting authority, and actual delivery scope.
+□ Do not add airline names, logos, or claimed partnerships without approved documentary evidence.
+F. Technical implementation
+□ Use one H1, semantic H2 section titles and H3 service/FAQ headings.
+□ Maintain all exact approved copy, including qualifiers, until a new editorial approval.
+□ Enable self-referencing canonical; verify redirects if URL casing or paths change.
+□ Make each service CTA scroll to its correct same-page enquiry form.
+□ Use required consent, server-side validation, spam protection, rate limiting and secure authorised inbox routing.
+□ Provide form loading, error, and success states, with an actual accepted submission as the conversion event.
+□ Record page and CTA attribution; never send form contents or other personal information to analytics.
+□ Test keyboard navigation, mobile, accessibility, sitemap inclusion, indexing and working links.
+Flight Support
+STATUS: APPROVED EDITORIAL BASELINE · Operational verification required before publication
+A. Exact approved customer-facing copy
+FLIGHT SUPPORT SERVICES / NAIROBI, KENYA
+Flight Support Arrangements for Your Aviation Operations.
+Ground Handling, Fuel Coordination & Operational Support Enquiries.
+A flight plan is only one part of a successful operation.
+Aircraft operators also need to consider ground services, fuel requirements, airport arrangements, documentation, and the operating conditions at each destination.
+Long Wing Express helps aviation customers explore flight support arrangements based on their route, aircraft requirements, and operational needs.
+[Request Flight Support]
+[Explore Support Services]
+Our Flight Support Services
+The Arrangements That Need Attention Before Arrival.
+01 — Ground Handling Coordination
+Discuss ground handling requirements such as aircraft turnaround, passenger or cargo handling, and relevant airport services.
+Arrangements depend on the airport, service providers, and operating requirements.
+02 — Fuel Coordination
+Share your aircraft type, location, fuel requirements, and proposed operating schedule.
+Our team can assess fuel coordination options, subject to supplier availability and applicable conditions.
+03 — Flight Planning & Navigation Support
+Flight operations may require route planning, navigation-related arrangements, and coordination with the relevant aviation service providers.
+Tell us about your proposed operation so the applicable support requirements can be reviewed.
+04 — Permits & Regulatory Coordination
+Overflight, landing, and other aviation permissions may be required depending on the route and nature of the flight.
+We help customers explore the relevant coordination requirements. All approvals remain subject to the responsible authorities.
+05 — Special Flight Requirements
+Non-routine flights may involve additional ground services, documentation, or operational considerations.
+Share the specifics of your planned operation so suitable support arrangements can be assessed.
+How to Request Flight Support
+Start With Your Flight Details.
+01 — Share Your Operation
+Provide your aircraft type, registration, proposed route, airports, dates, and requested services.
+02 — Review the Requirements
+We assess the requested support activities, relevant airport conditions, and information needed from the operator.
+03 — Discuss Available Arrangements
+Where services can be coordinated, the proposed scope, costs, responsibilities, and conditions are shared for review.
+04 — Confirm the Agreed Support
+Once the arrangements are accepted, the responsible parties coordinate the agreed next steps.
+Aviation Support Begins With Operational Clarity.
+Flight support involves different service providers, authorities, and operational responsibilities.
+Long Wing Express understands the importance of establishing what a flight requires before commitments are made.
+Led by Charles Simiyu, with more than 25 years of aviation and cargo logistics experience, the company offers aviation and flight support services from Kenya.
+Our role in each operation depends on the agreed service scope and the responsibilities of the relevant aircraft operator and third-party providers.
+Frequently Asked Questions
+What information is needed for a flight support enquiry?
+Start with the aircraft type and registration, route, airports, proposed dates and times, contact details, and services required.
+Can you help coordinate aircraft ground handling?
+Ground handling coordination is among the services Long Wing Express advertises. Actual arrangements depend on the airport, service providers, and operational requirements.
+Can you arrange aviation fuel?
+Fuel coordination enquiries can be assessed against the location, aircraft requirements, and supplier availability. Fuel supply is not confirmed until the applicable arrangement is accepted.
+Can you assist with landing or overflight permits?
+We can discuss coordination requirements for relevant aviation permissions. Issuance and approval remain with the responsible authorities.
+Do you offer flight support outside Kenya?
+You may submit enquiries involving other destinations. Availability and the scope of support must be confirmed for each location.
+Is flight support available at short notice?
+Urgent requests may be submitted, but acceptance depends on service availability, operating conditions, and the time needed to complete the necessary arrangements.
+Request Flight Support
+Tell Us About Your Next Operation.
+Share the flight details, destination, proposed schedule, and ground or operational support required.
+Our team can assess the enquiry and discuss suitable arrangements.
+[Submit Flight Support Enquiry]
+*Service availability and aviation permissions must be confirmed before operational commitments are made.*
+B. SEO & page architecture
+Existing URL
+https://www.longwingexpress.com/flightsupport.html
+SEO title
+Flight Support Services in Kenya | Long Wing Express
+Meta description
+Explore flight support services in Kenya, including ground handling, fuel coordination and aviation operational support enquiries.
+Primary keyword
+Flight support services Kenya
+Secondary terms
+Flight support Nairobi, ground handling coordination Kenya, aviation fuel coordination
+H1
+Flight Support Arrangements for Your Aviation Operations.
+Section anchors
+#flight-support-services, #flight-support-process, #flight-support-experience, #flight-support-faqs, #flight-support-enquiry
+Primary CTA
+Request Flight Support → #flight-support-enquiry
+C. Lead form specification
+Operator/company, contact name, business email, phone, aircraft type, registration, origin, destination, airport codes, requested services, intended arrival/departure times with time zones, requirements, and privacy acknowledgement.
+D. Analytics specification
+flightsupport_hero_enquiry_click; flightsupport_form_start; flightsupport_form_submit; flightsupport_form_error
+E. Publication hold / verification required
+□ Confirm actual airport coverage, handling providers, fuel coordination arrangements, permit assistance authorisations, service hours and emergency contact procedures.
+□ Do not promise 24/7 support until verified.
+F. Technical implementation
+□ Use one H1, semantic H2 section titles and H3 service/FAQ headings.
+□ Maintain all exact approved copy, including qualifiers, until a new editorial approval.
+□ Enable self-referencing canonical; verify redirects if URL casing or paths change.
+□ Make each service CTA scroll to its correct same-page enquiry form.
+□ Use required consent, server-side validation, spam protection, rate limiting and secure authorised inbox routing.
+□ Provide form loading, error, and success states, with an actual accepted submission as the conversion event.
+□ Record page and CTA attribution; never send form contents or other personal information to analytics.
+□ Test keyboard navigation, mobile, accessibility, sitemap inclusion, indexing and working links.
+Aircraft Leasing
+STATUS: APPROVED EDITORIAL BASELINE · Operational verification required before publication
+A. Exact approved customer-facing copy
+AIRCRAFT LEASING SERVICES / KENYA
+Explore Aircraft Leasing Arrangements for Your Operational Needs.
+Aircraft Sourcing & Leasing Enquiries for Aviation Businesses.
+An aircraft is a major commercial commitment. Finding a suitable leasing arrangement requires more than identifying an available aircraft.
+Fleet requirements, aircraft specifications, lease duration, operational responsibilities, and commercial terms all matter.
+Long Wing Express helps aviation businesses explore aircraft leasing opportunities based on their operating needs and proposed lease arrangements.
+[Discuss Aircraft Leasing]
+[Explore Leasing Services]
+Aircraft Leasing Services
+Find an Arrangement That Fits Your Operation.
+01 — Aircraft Sourcing Enquiries
+Tell us what type of aircraft your operation requires, its intended use, and the period for which it is needed.
+We can explore aircraft sourcing possibilities based on the requirements and available market options.
+02 — Short-Term Leasing Requirements
+Some operations need additional aircraft capacity for a defined period.
+Share your intended use, preferred start date, and operating requirements so potential arrangements can be assessed.
+03 — Long-Term Leasing Requirements
+Longer-term aircraft needs require consideration of commercial commitments, fleet planning, aircraft suitability, and operating responsibilities.
+We help customers explore potential leasing arrangements aligned with those requirements.
+04 — Lessor & Lessee Introductions
+A suitable leasing arrangement depends on bringing together parties whose aircraft requirements and commercial expectations are compatible.
+We can discuss potential sourcing and introduction opportunities, subject to the applicable mandates and agreements.
+05 — Leasing Arrangement Coordination
+Aircraft leasing involves technical, legal, commercial, and regulatory considerations.
+Our team can discuss the coordination support required for a proposed transaction and identify matters that need specialist review.
+How an Aircraft Leasing Enquiry Works
+Start With the Aircraft and the Operation.
+01 — Define Your Requirement
+Provide the intended aircraft use, preferred type, operating region, lease duration, and anticipated start date.
+02 — Assess Potential Options
+We review the stated requirements and discuss what sourcing or leasing arrangements may be worth exploring.
+03 — Review the Proposed Terms
+Where a potential opportunity is identified, the parties assess the proposed commercial structure, aircraft information, responsibilities, and necessary due diligence.
+04 — Progress Through Formal Agreements
+Any transaction proceeds only after the relevant parties have completed the required reviews, approvals, and contractual arrangements.
+Aircraft Leasing Calls for Careful Evaluation.
+No two leasing requirements are identical.
+An operator seeking temporary capacity may have different commercial and operational priorities from an organisation evaluating a longer-term fleet commitment.
+Long Wing Express's aviation experience provides a basis for discussing these requirements, but aircraft availability, technical condition, contractual rights, and regulatory approvals must be established for each proposed arrangement.
+We do not treat an initial leasing enquiry as confirmation that a particular aircraft is available.
+Frequently Asked Questions
+Can Long Wing Express help me find an aircraft to lease?
+Long Wing Express advertises aircraft leasing services and can assess sourcing-related enquiries. The availability of a suitable aircraft or leasing arrangement must be established for each request.
+Do you offer short-term and long-term aircraft leasing?
+Both short-term and long-term leasing requirements can be discussed. The applicable options and contractual structure depend on the aircraft, parties involved, and commercial terms.
+What information should I provide?
+Share the aircraft type or capacity required, intended use, operating region, proposed lease period, preferred start date, and any relevant technical requirements.
+Do you own the aircraft available for leasing?
+An aircraft leasing enquiry does not imply that Long Wing Express owns the aircraft. Ownership, representation authority, and the identity of the contracting parties must be confirmed for any proposed transaction.
+Can you assist with lease documentation and approvals?
+We can discuss coordination requirements, but legal, technical, financial, and regulatory reviews must be carried out by the appropriate qualified parties.
+How quickly can a leasing arrangement be completed?
+Timing depends on aircraft availability, negotiations, due diligence, documentation, and applicable approvals. No completion date can be guaranteed before these matters have been assessed.
+Discuss Aircraft Leasing
+Looking for Aircraft Capacity?
+Tell us the aircraft requirements, intended operation, and proposed lease period.
+Our team can review your enquiry and discuss whether suitable sourcing or leasing opportunities can be explored.
+[Submit an Aircraft Leasing Enquiry]
+*Enquiries do not constitute aircraft offers, confirmed availability, or binding lease commitments.*
+B. SEO & page architecture
+Existing URL
+https://www.longwingexpress.com/aircraftleasing.html
+SEO title
+Aircraft Leasing Services in Kenya | Long Wing Express
+Meta description
+Explore aircraft leasing and sourcing arrangements for aviation businesses in Kenya. Discuss aircraft requirements, lease duration and available options.
+Primary keyword
+Aircraft leasing services Kenya
+Secondary terms
+Aircraft leasing Kenya, aircraft sourcing, short-term aircraft lease, long-term aircraft lease
+H1
+Explore Aircraft Leasing Arrangements for Your Operational Needs.
+Section anchors
+#leasing-services, #leasing-process, #leasing-experience, #leasing-faqs, #leasing-enquiry
+Primary CTA
+Discuss Aircraft Leasing → #leasing-enquiry
+C. Lead form specification
+Organisation, contact name, business email, position, aircraft category/type, intended use, desired capacity, lease term, operating region, proposed start date, additional requirements, and privacy consent.
+D. Analytics specification
+leasing_hero_enquiry_click; leasing_form_start; leasing_form_submit; leasing_form_error
+E. Publication hold / verification required
+□ Confirm the sourcing/agency model, any lessor mandates, lease structures facilitated, and technical, legal and regulatory responsibilities.
+□ Do not list named aircraft, fleet inventory, rates or ownership without proof.
+F. Technical implementation
+□ Use one H1, semantic H2 section titles and H3 service/FAQ headings.
+□ Maintain all exact approved copy, including qualifiers, until a new editorial approval.
+□ Enable self-referencing canonical; verify redirects if URL casing or paths change.
+□ Make each service CTA scroll to its correct same-page enquiry form.
+□ Use required consent, server-side validation, spam protection, rate limiting and secure authorised inbox routing.
+□ Provide form loading, error, and success states, with an actual accepted submission as the conversion event.
+□ Record page and CTA attribution; never send form contents or other personal information to analytics.
+□ Test keyboard navigation, mobile, accessibility, sitemap inclusion, indexing and working links.
+Transport Consultancy
+STATUS: APPROVED EDITORIAL BASELINE · Operational verification required before publication
+A. Exact approved customer-facing copy
+TRANSPORT CONSULTANCY / NAIROBI, KENYA
+Make Better Decisions About Your Transport Operations.
+Aviation, Logistics & Business Advisory Services.
+Transport decisions affect far more than the movement of goods or passengers.
+They influence operating costs, customer commitments, available capacity, commercial risk, and the ability to grow.
+Long Wing Express provides transport consultancy services for businesses seeking practical guidance on aviation, logistics, and operational challenges.
+We begin by understanding the decision you're facing and the support needed to move forward.
+[Request a Consultancy Discussion]
+[Explore Advisory Services]
+Our Consultancy Services
+Support for the Decisions Behind Your Operations.
+01 — Aviation Consultancy
+Evaluate aviation-related business and operational questions, including commercial development, service planning, and opportunities to improve coordination.
+The scope of advice is agreed according to the client's requirements and the expertise available.
+02 — Logistics & Supply Chain Advisory
+Explore challenges involving shipment planning, transport arrangements, supply chain coordination, and logistics processes.
+Our objective is to help clients identify issues worth investigating and potential options for improvement.
+03 — Transport Network & Route Assessment
+Review proposed transport networks, route considerations, service requirements, and operational constraints.
+We can discuss opportunities to improve how routes and transport resources are planned.
+04 — Business & Commercial Development
+Businesses entering new markets or reviewing existing services need to understand their commercial priorities.
+We help clients explore market positioning, service development, and relevant business opportunities within the agreed consultancy scope.
+05 — Operational Improvement
+Repeated delays, unclear responsibilities, and inefficient processes can create operational pressure.
+We work with clients to identify the questions, information, and processes that should be examined before improvement decisions are made.
+How a Consultancy Engagement Begins
+First, We Understand the Problem.
+01 — Tell Us About Your Challenge
+Describe your business, the decision you need to make, and the problem or opportunity you want to address.
+02 — Define the Scope
+We discuss the objectives, available information, deliverables, and expertise required for the proposed engagement.
+03 — Agree on the Assignment
+Where a suitable engagement is identified, both parties review the proposed approach, timelines, commercial terms, and responsibilities.
+04 — Carry Out the Agreed Work
+Following confirmation, the consultancy proceeds according to the agreed scope and deliverables.
+Experience Matters. So Does Understanding Your Business.
+Transport consultancy should begin with the client's actual operating environment rather than assumptions.
+Long Wing Express is led by Charles Simiyu, who brings more than 25 years of experience across aviation, cargo, and logistics.
+That experience provides relevant industry context for discussions about transport operations and commercial challenges.
+The advice, analysis, and deliverables for each assignment must still be defined according to the client's objectives and the expertise required.
+Frequently Asked Questions
+What kinds of businesses can request transport consultancy?
+Aviation operators, logistics providers, freight businesses, and other organisations dealing with transport-related commercial or operational decisions may submit an enquiry.
+Can you help us improve our logistics operations?
+You can discuss the challenges you are experiencing, including coordination, routing, service planning, or operational processes. The appropriate scope will depend on your needs and the information available.
+Do you offer aviation business consultancy?
+Aviation consultancy is among the services Long Wing Express advertises. Specific assignments must be assessed for relevance, expertise, and available resources.
+Can you advise on entering a new market?
+Market-related advisory requests can be considered. Any proposed assignment should clearly define the market, commercial objectives, information requirements, and expected deliverables.
+Do you provide regulatory compliance advice?
+Regulatory issues may form part of an operational assessment, but formal legal, licensing, and specialist compliance opinions must come from appropriately qualified professionals.
+How is consultancy priced?
+Fees depend on the scope, expected deliverables, expertise required, and agreed terms. A proposal can be discussed once the requirements are understood.
+Discuss Your Transport Challenge
+What Decision Does Your Business Need to Make?
+Tell us what you're trying to solve, what you've already considered, and where you need support.
+Our team can review your enquiry and discuss whether a suitable consultancy engagement can be developed.
+[Request a Consultancy Discussion]
+*Consultancy scope, deliverables, fees, and responsibilities are agreed before work begins.*
+B. SEO & page architecture
+Existing URL
+https://www.longwingexpress.com/transportconsultancy.html
+SEO title
+Transport Consultancy in Kenya | Long Wing Express
+Meta description
+Explore aviation, logistics and transport consultancy services in Kenya. Discuss operational challenges, route planning and business advisory needs.
+Primary keyword
+Transport consultancy Kenya
+Secondary terms
+Aviation consultancy Kenya, logistics consulting Nairobi, transport operations advisory
+H1
+Make Better Decisions About Your Transport Operations.
+Section anchors
+#consultancy-services, #consultancy-process, #consultancy-experience, #consultancy-faqs, #consultancy-enquiry
+Primary CTA
+Request a Consultancy Discussion → #consultancy-enquiry
+C. Lead form specification
+Name, organisation, job title, email, telephone (optional), consultancy area, business challenge, desired outcome, expected project timing, and privacy consent.
+D. Analytics specification
+consultancy_hero_enquiry_click; consultancy_form_start; consultancy_form_submit; consultancy_form_error
+E. Publication hold / verification required
+□ Confirm available advisory team, qualifications, actual delivered services and capacity for each consultancy activity.
+□ Do not claim guaranteed cost savings, revenue increases or regulatory outcomes.
+F. Technical implementation
+□ Use one H1, semantic H2 section titles and H3 service/FAQ headings.
+□ Maintain all exact approved copy, including qualifiers, until a new editorial approval.
+□ Enable self-referencing canonical; verify redirects if URL casing or paths change.
+□ Make each service CTA scroll to its correct same-page enquiry form.
+□ Use required consent, server-side validation, spam protection, rate limiting and secure authorised inbox routing.
+□ Provide form loading, error, and success states, with an actual accepted submission as the conversion event.
+□ Record page and CTA attribution; never send form contents or other personal information to analytics.
+□ Test keyboard navigation, mobile, accessibility, sitemap inclusion, indexing and working links.
+Website-wide implementation and launch checks
+Shared approved submission messages
+Success: “Your enquiry has been received. Thank you for contacting Long Wing Express. Our team will review the information and contact you about the next steps. Reference: [generated reference].”
+Failure: “We couldn't send your enquiry. Please try again or contact us using the details provided on this website.”
+Charles: operational sign-off matrix
+General Sales Agent (GSA)
+□ Confirm current formal GSA appointments, territories, contracting authority, and actual delivery scope.
+□ Do not add airline names, logos, or claimed partnerships without approved documentary evidence.
+Flight Support
+□ Confirm actual airport coverage, handling providers, fuel coordination arrangements, permit assistance authorisations, service hours and emergency contact procedures.
+□ Do not promise 24/7 support until verified.
+Aircraft Leasing
+□ Confirm the sourcing/agency model, any lessor mandates, lease structures facilitated, and technical, legal and regulatory responsibilities.
+□ Do not list named aircraft, fleet inventory, rates or ownership without proof.
+Transport Consultancy
+□ Confirm available advisory team, qualifications, actual delivered services and capacity for each consultancy activity.
+□ Do not claim guaranteed cost savings, revenue increases or regulatory outcomes.
+Site launch QA
+□ Verify all six services appear in navigation, homepage and internal links.
+□ Check About Us and team biographies against Charles-approved text and updated names/roles.
+□ Check outstanding Air Freight Section 03 process confirmation.
+□ Check Air Charter medical evacuation scope, brokerage/operator arrangement, booking process and enquiry handling.
+□ Confirm quote form ownership and responsible recipient for all six service pages.
+□ Perform cross-device responsive and cross-browser testing.
+□ Run title, description, canonical, XML sitemap, robots/noindex and structured-data checks.
+□ Test all buttons, anchor links, form submissions, email routing, error handling and reference numbering.
+□ Check privacy notice, retention, spam protection, consent, accessibility and analytics without personal data.
+□ Run final content approval and sign-off before publishing.

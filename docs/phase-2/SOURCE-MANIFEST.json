@@ -1,0 +1,38 @@
+[
+  {
+    "id": "SRC01",
+    "original_path": "/Users/user/Downloads/Long_Wing_Express_Master_Final_Website_Developer_Handover_REPAIRED.docx",
+    "snapshot_path": "/Users/user/Desktop/Long-wing/docs/phase-2/sources/Long_Wing_Express_Master_Final_Website_Developer_Handover_REPAIRED.docx",
+    "sha256": "c843b48822dea37fe0d75394f8badc3610cfef9f83f97cee7c0345a879b22d63",
+    "size_bytes": 64527,
+    "status": "editorial handover; operational approval outstanding",
+    "public_delivery_allowed": false
+  },
+  {
+    "id": "SRC02",
+    "original_path": "/Users/user/Downloads/Long_Wing_Express_About_Us_Website_Copy.docx",
+    "snapshot_path": "/Users/user/Desktop/Long-wing/docs/phase-2/sources/Long_Wing_Express_About_Us_Website_Copy.docx",
+    "sha256": "5810bf0379a4e68e9af5f723b55227ba820f6cf1e32b6e7ce1716a4cd3a39e5b",
+    "size_bytes": 38248,
+    "status": "About Us draft; Charles review outstanding",
+    "public_delivery_allowed": false
+  },
+  {
+    "id": "SRC03",
+    "original_path": "/Users/user/Downloads/file_000000007dd08211af968c886db7caa1.jpg",
+    "snapshot_path": "/Users/user/Desktop/Long-wing/docs/phase-2/sources/file_000000007dd08211af968c886db7caa1.jpg",
+    "sha256": "45fdadc37a2b646e48dfcff2d25e3c3303a0435bd5c3efdd24e239fa9bd94f27",
+    "size_bytes": 62628,
+    "status": "supplied brand palette; rights evidence pending",
+    "public_delivery_allowed": false
+  },
+  {
+    "id": "SRC04",
+    "original_path": "/Users/user/Downloads/IMG-20260713-WA0007.jpg",
+    "snapshot_path": "/Users/user/Desktop/Long-wing/docs/phase-2/sources/IMG-20260713-WA0007.jpg",
+    "sha256": "9aed9c1ffb32b436e51494f1cdae12ade22cb208b395d02e97609f009306dce6",
+    "size_bytes": 42647,
+    "status": "supplied logo reference; clean export/rights evidence pending",
+    "public_delivery_allowed": false
+  }
+]

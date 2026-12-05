@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "selection_status": "visual direction pending",
+  "colors": {
+    "brandGreen": "#0C8544",
+    "brandOrange": "#F9A31F",
+    "onOrange": "#000000",
+    "onGreen": "#FFFFFF",
+    "ink": "#17221C",
+    "muted": "#526158",
+    "surface": "#FFFFFF",
+    "surfaceSoft": "#F5F7F4",
+    "border": "#DDE5DE",
+    "deepGreen": "#063F25",
+    "error": "#B42318"
+  },
+  "typography": {
+    "heading": "Inter",
+    "body": "Inter",
+    "bodyMobilePx": 16,
+    "bodyDesktopPx": 16,
+    "lineHeight": 1.6,
+    "readingMeasure": "65ch",
+    "headingClasses": "text-xl md:text-2xl lg:text-3xl",
+    "headingPx": {
+      "base": 20,
+      "md": 24,
+      "lg": 30
+    },
+    "authority": "User instruction; supersedes original prototype typography"
+  },
+  "spacingPx": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    80,
+    96
+  ],
+  "radiusPx": {
+    "control": 8,
+    "card": 12
+  },
+  "layout": {
+    "publicMaxPx": 1280,
+    "readingMaxPx": 760,
+    "adminSidebarPx": 248,
+    "headerPx": 80,
+    "touchTargetMinPx": 44
+  },
+  "motion": {
+    "interactionMs": 180,
+    "respectReducedMotion": true
+  }
+}

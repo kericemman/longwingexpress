@@ -1,0 +1,114 @@
+{
+  "aviation-ramp.svg": {
+    "publicId": "longwing/site/aviation-ramp-a11ac6ef6dd7e32f",
+    "version": 1792041254,
+    "bytes": 2379,
+    "sha256": "a11ac6ef6dd7e32febf0920686a2e0dbcf09b63190ffff1fe56a9902e1247e72",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_svg,q_auto,w_1600/v1792041254/longwing/site/aviation-ramp-a11ac6ef6dd7e32f?_a=BAMAROM50"
+  },
+  "cargo-plane-photo.jpg": {
+    "publicId": "longwing/site/cargo-plane-photo-84f920bd77dfc63a",
+    "version": 1792041265,
+    "bytes": 1274226,
+    "sha256": "84f920bd77dfc63afcddb5a3bc5bab5b728d45ab21fc13e0f5edd810bd2313f7",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041265/longwing/site/cargo-plane-photo-84f920bd77dfc63a?_a=BAMAROM50"
+  },
+  "general-freight-photo.jpg": {
+    "publicId": "longwing/site/general-freight-photo-b5b2647d5ec34bd9",
+    "version": 1792041268,
+    "bytes": 470444,
+    "sha256": "b5b2647d5ec34bd9c1296fa7d00f3eb58d0da37d8319af4bd06a0c45be0a446e",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041268/longwing/site/general-freight-photo-b5b2647d5ec34bd9?_a=BAMAROM50"
+  },
+  "temperature-cargo-photo.webp": {
+    "publicId": "longwing/site/temperature-cargo-photo-c785087d24faf915",
+    "version": 1792041269,
+    "bytes": 393954,
+    "sha256": "c785087d24faf915e170a13e09877246e408c5361b0ffc0ae35b3e6e95f65ff9",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041269/longwing/site/temperature-cargo-photo-c785087d24faf915?_a=BAMAROM50"
+  },
+  "urgent-cargo-photo.jpg": {
+    "publicId": "longwing/site/urgent-cargo-photo-38a86a84c4ba8d80",
+    "version": 1792041272,
+    "bytes": 131894,
+    "sha256": "38a86a84c4ba8d8050d20837670d2b80b177576090cdf5156369922edf262caf",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041272/longwing/site/urgent-cargo-photo-38a86a84c4ba8d80?_a=BAMAROM50"
+  },
+  "nairobi-city-photo.jpg": {
+    "publicId": "longwing/site/nairobi-city-photo-7a832eebeb9b98b2",
+    "version": 1792041273,
+    "bytes": 221433,
+    "sha256": "7a832eebeb9b98b2ca50e45e86a9a3ed7e44d868241c6bebe00c6217479f2089",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041273/longwing/site/nairobi-city-photo-7a832eebeb9b98b2?_a=BAMAROM50"
+  },
+  "port-sudan-city-photo.jpg": {
+    "publicId": "longwing/site/port-sudan-city-photo-613520938636a0b8",
+    "version": 1792041274,
+    "bytes": 246988,
+    "sha256": "613520938636a0b8b8339c5554924d2123f8b03e488dab4be4ec3b0a8dc9c3ad",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041274/longwing/site/port-sudan-city-photo-613520938636a0b8?_a=BAMAROM50"
+  },
+  "juba-city-photo.jpg": {
+    "publicId": "longwing/site/juba-city-photo-e83442445e57a208",
+    "version": 1792041276,
+    "bytes": 553967,
+    "sha256": "e83442445e57a20848072a89f9609ad40438f1402b06b312fc4689014d5b1d49",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041276/longwing/site/juba-city-photo-e83442445e57a208?_a=BAMAROM50"
+  },
+  "mogadishu-city-photo.jpg": {
+    "publicId": "longwing/site/mogadishu-city-photo-f463ea7325436372",
+    "version": 1792041278,
+    "bytes": 257771,
+    "sha256": "f463ea73254363729d3c720a1fa272490b21278d8bbfb3912eb768f7322e52b9",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041278/longwing/site/mogadishu-city-photo-f463ea7325436372?_a=BAMAROM50"
+  },
+  "ndjamena-city-photo.jpg": {
+    "publicId": "longwing/site/ndjamena-city-photo-7db63d13c8ee29d4",
+    "version": 1792041279,
+    "bytes": 179075,
+    "sha256": "7db63d13c8ee29d46bc2c38d5144ee142e7313e035d1ab7d25f9f27f5cc48e48",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041279/longwing/site/ndjamena-city-photo-7db63d13c8ee29d4?_a=BAMAROM50"
+  },
+  "bangkok-city-photo.jpg": {
+    "publicId": "longwing/site/bangkok-city-photo-ff8bd65396c355ba",
+    "version": 1792041280,
+    "bytes": 122172,
+    "sha256": "ff8bd65396c355ba103ebd5919a34f098c224ab252e053a030c884dbb4f5fda1",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041280/longwing/site/bangkok-city-photo-ff8bd65396c355ba?_a=BAMAROM50"
+  },
+  "long-wing-logo.jpg": {
+    "publicId": "longwing/site/long-wing-logo-9aed9c1ffb32b436",
+    "version": 1792041365,
+    "bytes": 42647,
+    "sha256": "9aed9c1ffb32b436e51494f1cdae12ade22cb208b395d02e97609f009306dce6",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041365/longwing/site/long-wing-logo-9aed9c1ffb32b436?_a=BAMAROM50"
+  },
+  "gen.jpg": {
+    "publicId": "longwing/site/gen-027f765988f0aa2c",
+    "version": 1792041372,
+    "bytes": 6388529,
+    "sha256": "027f765988f0aa2cef224ff3060c31e5eeee75d6967ae51552f6c8959a242819",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792041372/longwing/site/gen-027f765988f0aa2c?_a=BAMAROM50"
+  },
+  "service-air-freight-freepik.jpg": {
+    "publicId": "longwing/site/service-air-freight-freepik-645f08989864a328",
+    "version": 1792064941,
+    "bytes": 632104,
+    "sha256": "645f08989864a328fe771c638aa8863cfb314f3e08753cd85e482a15bad407fd",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792064941/longwing/site/service-air-freight-freepik-645f08989864a328?_a=BAMAROM50"
+  },
+  "service-air-charter-freepik.jpg": {
+    "publicId": "longwing/site/service-air-charter-freepik-2a2c4cd76f604442",
+    "version": 1792064943,
+    "bytes": 914249,
+    "sha256": "2a2c4cd76f60444299176a5b536539de1a7cb7d582738aa2dbe3af4e0ac3e36c",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792064943/longwing/site/service-air-charter-freepik-2a2c4cd76f604442?_a=BAMAROM50"
+  },
+  "service-aircraft-leasing-freepik.jpg": {
+    "publicId": "longwing/site/service-aircraft-leasing-freepik-d46a457d24b10585",
+    "version": 1792064944,
+    "bytes": 596611,
+    "sha256": "d46a457d24b10585f9355f11a228d54f9ed101e40e6301a8768916cb7ddf922d",
+    "url": "https://res.cloudinary.com/l5bjqmls/image/upload/c_limit,f_auto,q_auto,w_1600/v1792064944/longwing/site/service-aircraft-leasing-freepik-d46a457d24b10585?_a=BAMAROM50"
+  }
+}
