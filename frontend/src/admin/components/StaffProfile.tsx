@@ -1,6 +1,13 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Heading } from '../../shared/ui/Heading';
-type Editor = { id: string; name: string; email: string; disabled: boolean; version: number };
+type Editor = {
+  id: string;
+  name: string;
+  email: string;
+  disabled: boolean;
+  version: number;
+  enquiriesHandle: boolean;
+};
 export function StaffProfile({
   user,
   csrf,
@@ -37,6 +44,7 @@ export function StaffProfile({
           ...(selected
             ? { version: selected.version, disabled: data.get('disabled') === 'on' }
             : { password: data.get('password') }),
+          enquiriesHandle: data.get('enquiriesHandle') === 'on',
         }),
       });
       const result = await response.json();
@@ -79,7 +87,8 @@ export function StaffProfile({
                   <div>
                     <p className="font-medium">{editor.name}</p>
                     <p className="text-sm text-muted break-all">
-                      {editor.email} · {editor.disabled ? 'Disabled' : 'Active'}
+                      {editor.email} · {editor.disabled ? 'Disabled' : 'Active'} ·{' '}
+                      {editor.enquiriesHandle ? 'Enquiry access' : 'No enquiry access'}
                     </p>
                   </div>
                   <button
@@ -125,10 +134,20 @@ export function StaffProfile({
               />
             </label>
             {selected ? (
-              <label className="flex items-center gap-3">
-                <input type="checkbox" name="disabled" defaultChecked={selected.disabled} />
-                Disable editor access
-              </label>
+              <div className="space-y-4">
+                <label className="flex items-center gap-3">
+                  <input type="checkbox" name="disabled" defaultChecked={selected.disabled} />
+                  Disable editor access
+                </label>
+                <label className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    name="enquiriesHandle"
+                    defaultChecked={selected.enquiriesHandle}
+                  />
+                  <span>Allow access to enquiries and customer contact details</span>
+                </label>
+              </div>
             ) : (
               <label className="field-label">
                 Initial password
@@ -146,9 +165,15 @@ export function StaffProfile({
                 </span>
               </label>
             )}
+            {!selected && (
+              <label className="flex items-start gap-3">
+                <input type="checkbox" name="enquiriesHandle" />
+                <span>Allow access to enquiries and customer contact details</span>
+              </label>
+            )}
             <p className="text-sm text-muted">
-              Editors manage articles, statistics, partner logos, and enquiries. Their content
-              requires administrator approval before it is published.
+              Editors manage editorial content. Each enquiry access grant is assigned explicitly.
+              Their submissions require administrator approval before publication.
             </p>
             <div className="flex flex-wrap gap-3">
               <button className="button-primary" disabled={busy}>

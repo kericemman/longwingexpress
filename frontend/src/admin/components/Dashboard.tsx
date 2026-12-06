@@ -373,7 +373,7 @@ export function Dashboard() {
             </ul>
           ) : (
             <p className="overview-empty">
-              No content awaiting review. Editors submit; an administrator publishes.
+              No content awaiting review. Authors submit; the assigned administrator publishes.
             </p>
           )}
         </section>

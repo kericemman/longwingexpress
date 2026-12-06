@@ -225,14 +225,12 @@ export function platformRoutes(
           (await store.reports.findOne({
             'live.fileId': id,
             'live.visibility': 'private',
-            'live.readerIds': user._id,
+            $or: [{ 'live.readerIds': user._id }, { reviewOwnerId: user._id }],
           })) ||
           (user.role === 'admin' &&
             (await store.reports.findOne({
-              $and: [
-                { $or: [{ state: 'in_review' }, { reviewOwnerId: user._id }] },
-                { $or: [{ 'draft.fileId': id }, { 'live.fileId': id }] },
-              ],
+              reviewOwnerId: user._id,
+              $or: [{ 'draft.fileId': id }, { 'live.fileId': id }],
             }))));
       if (!allowed) throw new WorkflowError(404, 'Report file not found.');
     }
@@ -300,9 +298,10 @@ export function platformRoutes(
     if (user.role !== 'admin') throw new WorkflowError(403, 'Administrator access is required.');
     const records = await getStore()!
       .reports.find(
-        user.role === 'admin'
-          ? { 'live.visibility': 'private' }
-          : { 'live.visibility': 'private', 'live.readerIds': user._id },
+        {
+          'live.visibility': 'private',
+          $or: [{ 'live.readerIds': user._id }, { reviewOwnerId: user._id }],
+        },
         { projection: { live: 1 } },
       )
       .sort({ 'live.publishedAt': -1 })
@@ -391,10 +390,8 @@ export function platformRoutes(
     const reviewing =
       user.role === 'admin' &&
       (await store.reports.findOne({
-        $and: [
-          { $or: [{ state: 'in_review' }, { reviewOwnerId: user._id }] },
-          { $or: [{ 'draft.fileId': id }, { 'live.fileId': id }] },
-        ],
+        reviewOwnerId: user._id,
+        $or: [{ 'draft.fileId': id }, { 'live.fileId': id }],
       }));
     if (!file || (file.ownerId !== user._id && !reviewing))
       throw new WorkflowError(404, 'Report file not found.');

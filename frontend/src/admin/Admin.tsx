@@ -61,6 +61,7 @@ type ContentRecord = {
   _id: string;
   version: number;
   state: string;
+  reviewOwnerId?: string;
   draft: Input & { authorId: string; authorName: string; revision: number };
   live?: unknown;
   updatedAt?: string;
@@ -567,9 +568,7 @@ export function Admin({
         returnToLibrary('The archived item was permanently deleted.');
         return;
       }
-      const published =
-        result.state === 'published' &&
-        (name === 'publish' || (name === 'save' && user?.role === 'admin'));
+      const published = result.state === 'published' && name === 'publish';
       if (published) {
         returnToLibrary(`${nameOf(result.draft)} was published successfully.`);
         return;
@@ -589,9 +588,7 @@ export function Admin({
           : name === 'reject'
             ? 'Returned to the author with your feedback.'
             : name === 'save'
-              ? user?.role === 'admin'
-                ? 'Changes published.'
-                : 'Draft saved.'
+              ? 'Draft saved. Submit it for independent approval when ready.'
               : 'Record updated.',
       );
     });
@@ -883,7 +880,7 @@ export function Admin({
                 </a>
               </nav>
               <p className="admin-sidebar-note">
-                Editors submit drafts for approval. Administrator changes publish directly.
+                Authors submit changes; a different, assigned administrator approves publication.
               </p>
               <div className="admin-account">
                 <span className="admin-account-avatar" aria-hidden="true">
@@ -1048,16 +1045,11 @@ export function Admin({
                 </div>
                 {editing && canEdit ? (
                   <button className="button-primary" form="editorial-draft-form" disabled={busy}>
-                    {busy
-                      ? 'Saving…'
-                      : user.role === 'admin'
-                        ? selected
-                          ? 'Publish changes'
-                          : 'Publish'
-                        : 'Save draft'}
+                    {busy ? 'Saving…' : 'Save draft'}
                   </button>
                 ) : user.role === 'admin' &&
                   selected?.state === 'in_review' &&
+                  selected.reviewOwnerId === user.id &&
                   selected.draft.authorId !== user.id ? (
                   <button
                     className="button-primary"
@@ -1067,11 +1059,14 @@ export function Admin({
                     Approve &amp; publish
                   </button>
                 ) : (
-                  author && (
+                  author &&
+                  (selected?.state === 'in_review' ? (
+                    <p className="text-sm text-muted">Awaiting assigned reviewer</p>
+                  ) : (
                     <button className="button-primary" disabled={busy} onClick={() => open()}>
                       {module === 'articles' ? 'Create article' : 'New draft'}
                     </button>
-                  )
+                  ))
                 )}
               </div>
               <div
@@ -1263,7 +1258,7 @@ export function Admin({
                   <section className="editor-workspace min-w-0">
                     <p className="mt-3 text-sm text-muted">
                       {user.role === 'admin'
-                        ? 'Saving publishes administrator changes immediately after validation.'
+                        ? 'Save content as a draft, then submit it for a different administrator to approve.'
                         : module === 'articles'
                           ? 'Draft content and its uploaded images stay private until independent approval.'
                           : 'Source evidence and working notes stay private. Only approved values and public qualifications are shown on the website.'}
@@ -1547,9 +1542,12 @@ export function Admin({
                           <p className="font-semibold">Publishing workflow</p>
                           <p className="mt-3 text-sm leading-relaxed text-muted">
                             {user.role === 'admin'
-                              ? selected?.draft.authorId !== user.id
-                                ? 'Review and edit this editor submission before publishing it, or return it with requested changes.'
-                                : 'Administrator content is published immediately when saved. Required evidence and media-rights checks still apply.'
+                              ? selected?.state === 'in_review' &&
+                                selected.reviewOwnerId === user.id
+                                ? 'This revision is assigned to you. Review it independently, then publish or return it with requested changes.'
+                                : selected?.state === 'draft'
+                                  ? 'Save the draft and submit it for approval by a different administrator.'
+                                  : 'Only the assigned administrator can approve this revision.'
                               : selected?.state === 'in_review'
                                 ? 'This revision is awaiting independent review. Authoring is paused until a decision is recorded.'
                                 : 'Save your draft, then submit it for administrator approval.'}
@@ -1557,13 +1555,7 @@ export function Admin({
 
                           {canEdit && (
                             <button className="button-primary mt-5 w-full" disabled={busy}>
-                              {busy
-                                ? 'Saving…'
-                                : user.role === 'admin'
-                                  ? selected
-                                    ? 'Publish changes'
-                                    : 'Publish'
-                                  : 'Save draft'}
+                              {busy ? 'Saving…' : 'Save draft'}
                             </button>
                           )}
                         </section>
@@ -1572,17 +1564,18 @@ export function Admin({
                     {selected && (
                       <div className="mt-6 border-t border-line pt-6">
                         <div className="flex flex-wrap gap-3">
-                          {user.role === 'editor' && own && selected.state === 'draft' && (
+                          {(own || user.role === 'admin') && selected.state === 'draft' && (
                             <button
                               className="button-secondary"
                               disabled={busy || !!dirty}
                               onClick={() => void action('submit')}
                             >
-                              Submit for review
+                              Submit for independent approval
                             </button>
                           )}
                           {user.role === 'admin' &&
                             selected.state === 'in_review' &&
+                            selected.reviewOwnerId === user.id &&
                             selected.draft.authorId !== user.id && (
                               <button
                                 className="button-primary"
@@ -1592,15 +1585,6 @@ export function Admin({
                                 Approve & publish
                               </button>
                             )}
-                          {user.role === 'admin' && selected.state === 'in_review' && own && (
-                            <button
-                              className="button-primary"
-                              disabled={busy}
-                              onClick={() => void action('publish')}
-                            >
-                              Publish now
-                            </button>
-                          )}
                           {user.role === 'admin' && !!selected.live && (
                             <button
                               className="button-secondary"

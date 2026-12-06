@@ -1,6 +1,6 @@
-# Long Wing Express VPS deployment
+# Long Wing Express VPS deployment and operations
 
-This runbook prepares the MERN application for an Ubuntu 24.04 VPS and the canonical origin `https://longwingexpress.co.ke`. It does not configure DNS, create cloud resources, or deploy the application. The VPS provider, IP address, MongoDB production URI, and production provider credentials must be supplied through the relevant accounts.
+The user reports that the MERN application is live on a Hostinger VPS at `https://longwingexpress.co.ke`, using Node 22.23.2, systemd service `longwing`, loopback port 4300, release path `/var/www/longwing/current`, environment `/etc/longwing/production.env`, and MongoDB database `longwing_production`. This workspace cannot independently verify the host because external DNS/network access is unavailable. The steps below document the expected production setup and release operations; they do not change the live host or database.
 
 ## Deployment shape
 
@@ -65,7 +65,7 @@ Install [`deploy/systemd/longwing.service`](../../deploy/systemd/longwing.servic
 - `/api/v1/health/ready` returns 200 only after SSR is ready and MongoDB has connected; it remains 503 during a database outage. The server retries an initial failed database connection every 10 seconds.
 - These checks do not verify email delivery, Cloudinary uploads, backups, or enquiry policy. Monitor those separately without logging secrets or customer content.
 
-## Pre-launch gates
+## Production operations and remaining launch controls
 
 - Confirm DNS, TLS issuance/renewal and external reachability for the canonical domain.
 - Confirm MongoDB backups and a restore, rate limiting through Nginx, monitoring/alerts, log rotation and incident contacts.
@@ -74,4 +74,4 @@ Install [`deploy/systemd/longwing.service`](../../deploy/systemd/longwing.servic
 - Validate production Cloudinary uploads, private-media authorization and lifecycle/retention controls.
 - Complete the production SSR smoke checks, privacy review of public content, accessibility/mobile QA, and a rollback rehearsal.
 
-No deployment, DNS update, provider credential configuration or production email was performed during this preparation.
+No deployment, DNS update, provider credential configuration, production staff account creation, database migration or production email operation was performed during this preparation.

@@ -33,10 +33,13 @@ export async function provisionLocalStaff(store: PlatformStore) {
         role,
         passwordHash: await hashPassword(password),
         disabled: false,
-        permissions: { enquiriesHandle: true },
+        permissions: { enquiriesHandle: role === 'admin' },
       });
     }
-    await store.users.updateOne({ email }, { $set: { 'permissions.enquiriesHandle': true } });
+    await store.users.updateOne(
+      { email },
+      { $set: { 'permissions.enquiriesHandle': role === 'admin' } },
+    );
     entries.push(`${role.toUpperCase()}\nEmail: ${email}\nPassword: ${password}`);
   }
   await store.users.updateMany({ role: 'approver' }, { $set: { disabled: true } });

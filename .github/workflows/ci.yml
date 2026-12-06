@@ -19,6 +19,7 @@ jobs:
       - run: npm audit
       - run: npm run check
       - run: npm run test:security
+      - run: npm run test:workflow
       - name: Production SSR smoke test
         shell: bash
         run: |

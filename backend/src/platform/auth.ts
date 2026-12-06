@@ -18,8 +18,10 @@ export async function verifyPassword(password: string, stored: string) {
   return expected.length === actual.length && timingSafeEqual(expected, actual);
 }
 export const tokenHash = (token: string) => createHash('sha256').update(token).digest('hex');
-export const canHandleEnquiries = (user: { role: string }) =>
-  user.role === 'editor' || user.role === 'admin';
+export const canHandleEnquiries = (user: {
+  role: string;
+  permissions?: { enquiriesHandle?: boolean };
+}) => user.permissions?.enquiriesHandle === true;
 export function cookieToken(req: Request) {
   const cookie = req.headers.cookie
     ?.split(';')

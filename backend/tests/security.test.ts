@@ -5,6 +5,7 @@ import test, { after, before } from 'node:test';
 import { Router } from 'express';
 import { parseEnv } from '../src/config/env.js';
 import { createApp, errorHandler } from '../src/http/app.js';
+import { canHandleEnquiries, publicStaff } from '../src/platform/auth.js';
 
 const origin = 'https://longwingexpress.co.ke';
 const env = () =>
@@ -136,6 +137,22 @@ test('unexpected server errors do not expose internal exception text', async () 
   assert.equal(response.status, 500);
   assert.doesNotMatch(body, /private implementation detail/u);
   assert.match(body, /INTERNAL_ERROR/u);
+});
+
+test('enquiry access requires an explicit grant independent of staff role', () => {
+  const adminWithoutGrant = { _id: 'a', name: 'Admin', role: 'admin' };
+  const editorWithoutGrant = { _id: 'e', name: 'Editor', role: 'editor' };
+  const permittedEditor = {
+    _id: 'p',
+    name: 'Permitted editor',
+    role: 'editor',
+    permissions: { enquiriesHandle: true },
+  };
+  assert.equal(canHandleEnquiries(adminWithoutGrant), false);
+  assert.equal(canHandleEnquiries(editorWithoutGrant), false);
+  assert.equal(canHandleEnquiries(permittedEditor), true);
+  assert.equal(publicStaff(adminWithoutGrant).permissions.enquiriesHandle, false);
+  assert.equal(publicStaff(permittedEditor).permissions.enquiriesHandle, true);
 });
 
 function healthBodyScope(body: unknown) {

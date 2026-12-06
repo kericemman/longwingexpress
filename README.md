@@ -90,4 +90,5 @@ Open `/admin/profile` and sign in as an administrator to add editors, edit names
 The domain-specific, not-yet-deployed VPS runbook is [`docs/deployment/VPS-LONGWINGEXPRESS-CO-KE.md`](docs/deployment/VPS-LONGWINGEXPRESS-CO-KE.md). It includes a loopback-bound systemd service and Nginx/TLS configuration for `longwingexpress.co.ke`. DNS, VPS provisioning, secrets and production onboarding still require their respective owners.
 
 Reports support PDF/DOCX uploads up to 25 MB, or permanent public HTTPS links. Private reports use uploads. DOCX excludes macros/embedded files and external relationships; external links remain under the remote host’s access controls.
+
 # longwingexpress

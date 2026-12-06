@@ -331,7 +331,7 @@ export class PlatformStore {
     await this.reportFiles.createIndex({ sha256: 1, classification: 1 });
   }
   async publicArticles(page = 1) {
-    const filter = { state: 'published' as const, live: { $exists: true } };
+    const filter = { live: { $exists: true } };
     const [rows, total] = await Promise.all([
       this.articles
         .find(filter, { projection: { live: 1 } })
@@ -346,7 +346,7 @@ export class PlatformStore {
   async publicArticle(slug: string) {
     return (
       await this.articles.findOne(
-        { state: 'published', 'live.slug': slug },
+        { live: { $exists: true }, 'live.slug': slug },
         { projection: { live: 1 } },
       )
     )?.live;

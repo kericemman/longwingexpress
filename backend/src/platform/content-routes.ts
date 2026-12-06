@@ -212,12 +212,12 @@ export function contentRoutes(env: Env, getStore: () => PlatformStore | undefine
     router.post(`/admin/${module}`, async (req, res) => {
       const user = res.locals.staff as Staff;
       if (!['editor', 'admin'].includes(user.role))
-        throw new WorkflowError(403, 'Editors create drafts; administrators publish them.');
+        throw new WorkflowError(403, 'Only editors and administrators can create drafts.');
       const input = await parse(req.body);
       await validate(input, user, user.role === 'admin');
       const at = new Date();
       const draft = { ...input, authorId: user._id, authorName: user.name, revision: 1 };
-      let record: EditorialRecord = {
+      const record: EditorialRecord = {
         _id: randomUUID(),
         version: 1,
         draft,
@@ -226,7 +226,6 @@ export function contentRoutes(env: Env, getStore: () => PlatformStore | undefine
         draftMediaIds: contentMediaIds(input),
         history: [{ action: 'create', actorId: user._id, at, revision: draft }],
       };
-      if (user.role === 'admin') record = transition(record, user, 'publish');
       await collection().insertOne(record);
       res.status(201).json(record);
     });
@@ -277,11 +276,28 @@ export function contentRoutes(env: Env, getStore: () => PlatformStore | undefine
         return;
       }
       const input = raw === undefined ? undefined : await parse(raw, current);
-      const adminSaveAndPublish = user.role === 'admin' && action === 'save';
-      if (input) await validate(input, user, adminSaveAndPublish, current);
+      if (input) await validate(input, user, false, current);
       if (action === 'publish') await validate(current.draft, user, true, current);
+      let reviewOwnerId: string | undefined;
+      if (action === 'submit') {
+        const reviewer = await getStore()!.users.findOne(
+          {
+            role: 'admin',
+            disabled: false,
+            _id: { $nin: [current.draft.authorId, user._id] },
+          },
+          { projection: { _id: 1 } },
+        );
+        if (!reviewer)
+          throw new WorkflowError(
+            409,
+            'A second active administrator is required to independently approve this revision.',
+          );
+        reviewOwnerId = reviewer._id;
+      }
       const saved = transition(current, user, action, input, comment);
-      const updated = adminSaveAndPublish ? transition(saved, user, 'publish') : saved;
+      if (reviewOwnerId) saved.reviewOwnerId = reviewOwnerId;
+      const updated = saved;
       updated.draftMediaIds = contentMediaIds(updated.draft);
       if (!(await collection().replaceOne({ _id: id, version }, updated)).matchedCount)
         throw new WorkflowError(409, 'This record changed. Reload before continuing.');
@@ -289,7 +305,7 @@ export function contentRoutes(env: Env, getStore: () => PlatformStore | undefine
         module === 'articles' &&
         updated.state === 'published' &&
         updated.live &&
-        (action === 'publish' || adminSaveAndPublish)
+        action === 'publish'
       )
         await queueArticleUpdate(getStore()!, env, updated._id, updated.live as never).catch(
           () => undefined,

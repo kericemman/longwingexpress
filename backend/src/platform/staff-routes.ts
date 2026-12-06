@@ -19,6 +19,7 @@ const summary = (user: Staff) => ({
   email: user.email,
   disabled: user.disabled,
   version: user.managementVersion ?? 0,
+  enquiriesHandle: user.permissions?.enquiriesHandle === true,
 });
 export function staffRoutes(getStore: () => PlatformStore | undefined) {
   const router = Router();
@@ -38,7 +39,10 @@ export function staffRoutes(getStore: () => PlatformStore | undefined) {
   });
   router.post('/admin/editors', async (req, res) => {
     const input = details
-      .extend({ password: z.string().min(14).max(128) })
+      .extend({
+        password: z.string().min(14).max(128),
+        enquiriesHandle: z.boolean().default(false),
+      })
       .strict()
       .parse(req.body);
     const user: Staff = {
@@ -48,6 +52,7 @@ export function staffRoutes(getStore: () => PlatformStore | undefined) {
       role: 'editor',
       disabled: false,
       passwordHash: await hashPassword(input.password),
+      permissions: { enquiriesHandle: input.enquiriesHandle },
       managementVersion: 1,
       accountHistory: [
         { action: 'created', actorId: (res.locals.staff as Staff)._id, at: new Date() },
@@ -65,7 +70,11 @@ export function staffRoutes(getStore: () => PlatformStore | undefined) {
   router.post('/admin/editors/:id', async (req, res) => {
     const id = z.string().uuid().parse(req.params.id);
     const input = details
-      .extend({ disabled: z.boolean(), version: z.number().int().min(0) })
+      .extend({
+        disabled: z.boolean(),
+        version: z.number().int().min(0),
+        enquiriesHandle: z.boolean(),
+      })
       .strict()
       .parse(req.body);
     const store = getStore()!;
@@ -80,7 +89,12 @@ export function staffRoutes(getStore: () => PlatformStore | undefined) {
             : { managementVersion: input.version }),
         },
         {
-          $set: { name: input.name, email: input.email, disabled: input.disabled },
+          $set: {
+            name: input.name,
+            email: input.email,
+            disabled: input.disabled,
+            'permissions.enquiriesHandle': input.enquiriesHandle,
+          },
           $inc: { managementVersion: 1 },
           $push: {
             accountHistory: {

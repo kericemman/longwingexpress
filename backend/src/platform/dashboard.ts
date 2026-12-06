@@ -141,7 +141,7 @@ export async function dashboardSummary(store: PlatformStore, user: Staff) {
     ...(inbox ?? {}),
     internalReports: await store.reports.countDocuments({
       'live.visibility': 'private',
-      'live.readerIds': user._id,
+      $or: [{ 'live.readerIds': user._id }, { reviewOwnerId: user._id }],
     }),
   };
 }

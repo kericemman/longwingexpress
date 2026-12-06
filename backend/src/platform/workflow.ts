@@ -41,6 +41,7 @@ export function transition<T extends ContentInput, P extends ContentLive>(
       revision: article.draft.revision + 1,
     };
     next.state = 'draft';
+    delete next.reviewOwnerId;
   } else if (action === 'submit') {
     if (!writable || article.state !== 'draft')
       throw new WorkflowError(403, 'Only the author can submit a draft.');
@@ -49,22 +50,18 @@ export function transition<T extends ContentInput, P extends ContentLive>(
     const independentApproval =
       actor.role === 'admin' &&
       actor._id !== article.draft.authorId &&
-      article.state === 'in_review';
-    const adminDirectPublish =
-      action === 'publish' &&
-      actor.role === 'admin' &&
-      ['draft', 'in_review'].includes(article.state);
-    if (!independentApproval && !adminDirectPublish)
+      article.state === 'in_review' &&
+      article.reviewOwnerId === actor._id;
+    if (!independentApproval)
       throw new WorkflowError(
         403,
-        'Administrators publish content; editor drafts must be submitted for administrator approval.',
+        'An assigned administrator must independently approve this submitted revision.',
       );
     if (action === 'reject' && !comment?.trim())
       throw new WorkflowError(400, 'Explain the changes required.');
     next.state = action === 'publish' ? 'published' : 'draft';
     if (action === 'publish') {
-      if (independentApproval) next.reviewOwnerId = actor._id;
-      else delete next.reviewOwnerId;
+      next.reviewOwnerId = actor._id;
       const draft = article.draft;
       if ('label' in draft) {
         const {
@@ -271,17 +268,21 @@ export function transition<T extends ContentInput, P extends ContentLive>(
         next.liveMediaIds = richBody ? mediaIds(richBody) : [];
       }
       next.liveMediaIds = contentMediaIds(draft);
+    } else {
+      delete next.reviewOwnerId;
     }
   } else if (action === 'archive') {
     if (actor.role !== 'admin' || article.state === 'trashed')
       throw new WorkflowError(403, 'Only administrators can withdraw content.');
     next.state = 'archived';
+    delete next.reviewOwnerId;
     delete next.live;
     delete next.liveMediaIds;
   } else if (action === 'trash') {
     if (!writable || article.state === 'trashed')
       throw new WorkflowError(403, 'You cannot delete this record.');
     next.state = 'trashed';
+    delete next.reviewOwnerId;
     delete next.live;
     delete next.liveMediaIds;
     next.deletedAt = new Date();
@@ -290,6 +291,7 @@ export function transition<T extends ContentInput, P extends ContentLive>(
     if (!writable || !['trashed', 'archived'].includes(article.state))
       throw new WorkflowError(403, 'Only the author can restore this draft.');
     next.state = 'draft';
+    delete next.reviewOwnerId;
     delete next.deletedAt;
     delete next.purgeAt;
   }
