@@ -1,5 +1,7 @@
 .env
 .env.*
+*.env
+!*.env.example
 !.env.example
 !.env.*.example
 node_modules/
@@ -9,3 +11,14 @@ dist/
 docs/phase-2/sources/
 
 .local/
+# Content migration exports and their checksum sidecars are sensitive local artifacts.
+*.ejson
+*.ejson.sha256
+# Local MongoDB database files and data directories.
+data/db/
+mongodb-data/
+*.bson
+*.wt
+WiredTiger*
+mongod.lock
+diagnostic.data/

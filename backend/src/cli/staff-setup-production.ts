@@ -33,9 +33,10 @@ if (
   fail('Production staff setup requires the configured longwing_production database.');
 if (!stdin.isTTY || !stdout.isTTY) fail('Run this command in an interactive terminal.');
 
-const prompts = createInterface({ input: stdin, output: stdout });
+let prompts: ReturnType<typeof createInterface> | undefined;
 let client: MongoClient | undefined;
 try {
+  prompts = createInterface({ input: stdin, output: stdout });
   const name = (await prompts.question('Staff name: ')).trim();
   const email = (await prompts.question('Staff email: ')).trim().toLowerCase();
   const role = (await prompts.question('Role (admin/editor): ')).trim();
@@ -48,26 +49,35 @@ try {
       'Grant access to enquiries and customer contact data? Type YES to grant: ',
     )) === 'YES';
 
+  // readline's line-mode listener conflicts with raw hidden input. Close it
+  // before switching the terminal to raw mode, then recreate it for consent.
+  prompts.close();
+  prompts = undefined;
   const password = await hiddenPassword('Password (hidden): ');
   const confirmation = await hiddenPassword('Confirm password (hidden): ');
   if (password.length < 14 || password.length > 200)
     fail('Use a password between 14 and 200 characters.');
   if (password !== confirmation) fail('Passwords do not match.');
 
+  prompts = createInterface({ input: stdin, output: stdout });
+  console.log('Connecting to the production database…');
   client = new MongoClient(env.MONGODB_URI, {
     serverSelectionTimeoutMS: 8000,
+    connectTimeoutMS: 8000,
+    timeoutMS: 15_000,
     maxPoolSize: 1,
   });
   await client.connect();
   const db = client.db('longwing_production');
   await db.command({ ping: 1 });
   const staff = db.collection<Staff>('staff');
-  const emailIndex = (await staff.listIndexes().toArray()).find(
+  console.log('Checking staff account constraints…');
+  const emailIndex = (await staff.listIndexes({ timeoutMS: 10_000 }).toArray()).find(
     (index) => index.key.email === 1 && index.unique === true,
   );
   if (!emailIndex)
     fail('The unique staff email index is missing; run the application migrations first.');
-  if (await staff.findOne({ email }, { projection: { _id: 1 } }))
+  if (await staff.findOne({ email }, { projection: { _id: 1 }, timeoutMS: 10_000 }))
     fail('A staff account with this email already exists. No account was changed.');
 
   console.log(`\nCreate ${role} account for ${email} in longwing_production?`);
@@ -86,6 +96,7 @@ try {
     disabled: false,
     permissions: { enquiriesHandle: enquiryGrant },
   };
+  console.log('Creating the confirmed staff account…');
   await staff.insertOne(account);
   console.log(
     `Created ${role} account ${email}. Enquiry access: ${enquiryGrant ? 'granted' : 'not granted'}.`,
@@ -96,7 +107,7 @@ try {
   else if (error instanceof Error) console.error(error.message);
   process.exitCode = 1;
 } finally {
-  prompts.close();
+  prompts?.close();
   await client?.close();
 }
 
