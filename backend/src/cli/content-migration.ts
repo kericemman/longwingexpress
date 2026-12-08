@@ -1,5 +1,5 @@
 import { createCipheriv, createHash, randomBytes } from 'node:crypto';
-import { chmod, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { chmod, mkdir, open, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
@@ -286,17 +286,53 @@ async function exportBundle() {
       staff.map((user) => [String(user._id), String(user.email).toLowerCase()]),
     );
     const contents = EJSON.stringify(bundle, { relaxed: false });
+    validateBundle(contents);
+    const digest = sha(contents);
     const output = path.resolve(flag('out')!);
+    const checksumPath = `${output}.sha256`;
+    const checksum = `${digest}  ${path.basename(output)}\n`;
     await mkdir(path.dirname(output), { recursive: true, mode: 0o700 });
-    await writeFile(output, contents, { mode: 0o600, flag: 'wx' });
-    await chmod(output, 0o600);
+    let createdBundle = false;
+    let createdChecksum = false;
+    try {
+      const bundleFile = await open(output, 'wx', 0o600);
+      createdBundle = true;
+      try {
+        await bundleFile.writeFile(contents);
+        await bundleFile.sync();
+      } finally {
+        await bundleFile.close();
+      }
+      await chmod(output, 0o600);
+      const checksumFile = await open(checksumPath, 'wx', 0o600);
+      createdChecksum = true;
+      try {
+        await checksumFile.writeFile(checksum);
+        await checksumFile.sync();
+      } finally {
+        await checksumFile.close();
+      }
+      await chmod(checksumPath, 0o600);
+
+      const writtenContents = await readFile(output, 'utf8');
+      const writtenChecksum = await readFile(checksumPath, 'utf8');
+      validateBundle(writtenContents);
+      if (sha(writtenContents) !== digest || writtenChecksum !== checksum)
+        fail('Export checksum verification failed. The incomplete bundle was removed.');
+    } catch (error) {
+      await Promise.allSettled([
+        ...(createdBundle ? [unlink(output)] : []),
+        ...(createdChecksum ? [unlink(checksumPath)] : []),
+      ]);
+      throw error;
+    }
     const exportedCount = Object.values(bundle.collections).reduce(
       (sum, rows) => sum + (rows?.length ?? 0),
       0,
     );
     console.log(`Exported ${exportedCount} content and reference records to ${output}.`);
     console.log(
-      `SHA-256 ${sha(contents)}. Keep the bundle encrypted; it may contain unpublished or client-submitted content.`,
+      `Verified SHA-256 ${digest}; checksum file: ${checksumPath}. Keep the bundle encrypted; it may contain unpublished or client-submitted content.`,
     );
   } finally {
     await client.close();
@@ -330,6 +366,11 @@ function collectReferences(
 async function readBundle() {
   if (!flag('bundle')) fail('Set --bundle=PATH to a content migration bundle.');
   const text = await readFile(path.resolve(flag('bundle')!), 'utf8');
+  const bundle = validateBundle(text);
+  return { text, bundle };
+}
+
+function validateBundle(text: string) {
   const bundle = EJSON.parse(text) as ContentBundle;
   if (
     bundle.format !== 'longwing-content-migration' ||
@@ -342,7 +383,7 @@ async function readBundle() {
       fail('Bundle contains an invalid collection.');
     for (const doc of docs) validateRecord(name as CollectionName, doc);
   }
-  return { text, bundle };
+  return bundle;
 }
 
 function validateRecord(name: CollectionName, doc: Document) {
@@ -365,7 +406,11 @@ function validateRecord(name: CollectionName, doc: Document) {
       fail(`${name}/${doc._id} has no editorial draft/author.`);
     if (doc.state === 'published' && !doc.live)
       fail(`${name}/${doc._id} is marked published without a live snapshot.`);
-    const parsed = contentSchemas[name as ContentModule].safeParse(doc.draft);
+    const input = { ...doc.draft };
+    delete input.authorId;
+    delete input.authorName;
+    delete input.revision;
+    const parsed = contentSchemas[name as ContentModule].safeParse(input);
     if (!parsed.success)
       fail(
         `${name}/${doc._id} draft validation failed at ${parsed.error.issues.map((issue) => issue.path.join('.')).join(', ')}.`,
@@ -859,7 +904,9 @@ async function rollback() {
   }
 }
 
-const sha = (value: string) => createHash('sha256').update(value).digest('hex');
+function sha(value: string) {
+  return createHash('sha256').update(value).digest('hex');
+}
 
 function encryptBackup(contents: string, key: string) {
   const nonce = randomBytes(12);
