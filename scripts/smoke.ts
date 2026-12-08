@@ -28,7 +28,7 @@ const admin = await fetch(origin + '/admin');
 assert.ok([200, 401].includes(admin.status));
 assert.equal(admin.headers.get('cache-control'), 'no-store');
 const adminMarkup = await admin.text();
-assert.match(adminMarkup, admin.status === 200 ? /Checking your session/ : /Access restricted/);
+assert.match(adminMarkup, admin.status === 200 ? /Loading workspace/ : /Access restricted/);
 assert.match(admin.headers.get('x-robots-tag') ?? '', /noindex/);
 const ready = await fetch(origin + '/api/v1/health/ready');
 assert.ok([200, 503].includes(ready.status));
@@ -52,7 +52,7 @@ for (const module of ['team', 'case-studies', 'reports']) {
   assert.ok([200, 401].includes(admin.status));
   assert.match(
     await admin.text(),
-    admin.status === 200 ? /Checking your session/ : /Access restricted/,
+    admin.status === 200 ? /Loading workspace/ : /Access restricted/,
   );
   assert.equal(admin.headers.get('cache-control'), 'no-store');
   const library = await fetch(`${origin}/${module}`);

@@ -1,5 +1,5 @@
 import { TelephoneField } from './TelephoneField';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   enquiryServices,
   fieldsForEnquiry,
@@ -7,6 +7,7 @@ import {
   type EnquiryService,
 } from '@longwing/shared';
 import { Heading } from '../../../shared/ui/Heading';
+import type { EnquiryOptions } from '../../content/pages';
 const fieldHints: Record<string, string> = {
   name: 'e.g. Jane Mwangi',
   organisation: 'e.g. Your company or organisation',
@@ -43,35 +44,59 @@ const enquiryServiceLabels: Record<EnquiryService, string> = {
   'aircraft-leasing': 'Aircraft Leasing',
   consultancy: 'Transport Consultancy',
 };
-export function EnquiryForm({ service = 'general' }: { service?: EnquiryService }) {
+export function EnquiryForm({
+  service = 'general',
+  enquiryOptions,
+}: {
+  service?: EnquiryService;
+  enquiryOptions?: EnquiryOptions;
+}) {
   const [chosen, setChosen] = useState(service),
     [details, setDetails] = useState<Record<string, string>>({
       charterType: 'passenger',
       timeZone: 'Africa/Nairobi',
     }),
-    [options, setOptions] = useState<{
-      privacyVersion: string;
-      retentionDays: number;
-      available: boolean;
-    }>(),
+    [options, setOptions] = useState<EnquiryOptions | undefined>(enquiryOptions),
+    [privacyLoading, setPrivacyLoading] = useState(!enquiryOptions),
     [notice, setNotice] = useState(''),
     [errors, setErrors] = useState<Record<string, string>>({}),
     [busy, setBusy] = useState(false),
     [reference, setReference] = useState(''),
     [submissionId, setSubmissionId] = useState('');
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const fieldId = (key: string) => `${service}-${key.replaceAll('.', '-')}`;
   useEffect(() => {
     setSubmissionId(crypto.randomUUID());
+    if (enquiryOptions) return;
+    let active = true;
     fetch('/api/v1/enquiries/options')
       .then(async (r) => {
         if (!r.ok) throw new Error();
-        return r.json();
+        const result = (await r.json()) as EnquiryOptions;
+        if (
+          typeof result.privacyVersion !== 'string' ||
+          typeof result.retentionDays !== 'number' ||
+          typeof result.available !== 'boolean'
+        )
+          throw new Error();
+        return result;
       })
-      .then(setOptions)
-      .catch(() => setNotice('The form is unavailable. Please use the contact details below.'));
-  }, []);
+      .then((result) => {
+        if (active) setOptions(result);
+      })
+      .catch(() => {
+        if (active) setNotice('Privacy information is unavailable. Please contact us directly.');
+      })
+      .finally(() => {
+        if (active) setPrivacyLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [enquiryOptions]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || !options) return;
+    if (busy || !options?.available) return;
     const data = new FormData(event.currentTarget);
     const input = {
       submissionId,
@@ -92,6 +117,7 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
     if (!parsed.success) {
       setErrors(Object.fromEntries(parsed.error.issues.map((i) => [i.path.join('.'), i.message])));
       setNotice('Check the highlighted fields.');
+      requestAnimationFrame(() => errorSummaryRef.current?.focus());
       return;
     }
     setBusy(true);
@@ -117,23 +143,30 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
           result.error?.message ?? 'Your request was not accepted. Please try again.',
         );
       }
+      if (result.accepted !== true || typeof result.reference !== 'string' || !result.reference)
+        throw new Error('The server did not confirm receipt. Please try again.');
       setReference(result.reference);
     } catch (error) {
       setNotice(
         error instanceof Error
           ? error.message
-          : 'Unable to submit. Your details are retained; try again.',
+          : 'Unable to submit. Your details remain in the form; please try again.',
       );
     } finally {
       setBusy(false);
     }
   }
-  const label = (key: string, title: string, control: React.ReactNode) => (
+  const label = (key: string, title: string, control: React.ReactNode, required = false) => (
     <label key={key} className="field-label">
       {title}
+      {required && (
+        <span className="ml-1 text-red-700" aria-hidden="true">
+          *
+        </span>
+      )}
       {control}
       {errors[key] && (
-        <span className="text-sm font-normal text-red-800" id={`${service}-${key}-error`}>
+        <span className="text-sm font-normal text-red-800" id={`${fieldId(key)}-error`}>
           {errors[key]}
         </span>
       )}
@@ -177,11 +210,15 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
           'service',
           'Service',
           <select
+            id={fieldId('service')}
+            aria-describedby={errors.service ? `${fieldId('service')}-error` : undefined}
             className="form-control"
             value={chosen}
             onChange={(e) => {
               setChosen(e.target.value as EnquiryService);
               setDetails({ charterType: 'passenger', timeZone: 'Africa/Nairobi' });
+              setErrors({});
+              setNotice('');
             }}
           >
             {enquiryServices.map((s) => (
@@ -190,6 +227,7 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
               </option>
             ))}
           </select>,
+          true,
         )}
       <div className="grid gap-5 md:grid-cols-2">
         {[
@@ -202,6 +240,7 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
             f.title,
             <input
               className="form-control"
+              id={fieldId(f.key)}
               name={f.key}
               placeholder={fieldHints[f.key]}
               type={f.type ?? 'text'}
@@ -211,10 +250,12 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
                 f.key === 'name' ? 'name' : f.key === 'email' ? 'email' : 'organization'
               }
               aria-invalid={!!errors[f.key]}
+              aria-describedby={errors[f.key] ? `${fieldId(f.key)}-error` : undefined}
             />,
+            f.required,
           ),
         )}
-        <TelephoneField error={errors.phone} />
+        <TelephoneField error={errors.phone} id={fieldId('phone')} />
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         {fieldsForEnquiry(chosen, details).map((f) =>
@@ -223,6 +264,7 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
             f.label + (f.optional ? ' (optional)' : ''),
             f.options ? (
               <select
+                id={fieldId(`details.${f.key}`)}
                 className="form-control"
                 value={details[f.key] ?? f.options[0]}
                 onChange={(e) =>
@@ -234,6 +276,10 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
                       : {}),
                   })
                 }
+                aria-invalid={!!errors[`details.${f.key}`]}
+                aria-describedby={
+                  errors[`details.${f.key}`] ? `${fieldId(`details.${f.key}`)}-error` : undefined
+                }
               >
                 {f.options.map((v) => (
                   <option key={v} value={v}>
@@ -243,17 +289,23 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
               </select>
             ) : f.type === 'textarea' ? (
               <textarea
+                id={fieldId(`details.${f.key}`)}
                 className="form-control"
                 rows={3}
                 placeholder={fieldHints[f.key] ?? `Describe your ${f.label.toLowerCase()}`}
                 required={!f.optional}
                 maxLength={2000}
+                aria-invalid={!!errors[`details.${f.key}`]}
+                aria-describedby={
+                  errors[`details.${f.key}`] ? `${fieldId(`details.${f.key}`)}-error` : undefined
+                }
                 value={details[f.key] ?? ''}
                 onChange={(e) => setDetails({ ...details, [f.key]: e.target.value })}
               />
             ) : (
               <>
                 <input
+                  id={fieldId(`details.${f.key}`)}
                   className="form-control"
                   type={f.type ?? 'text'}
                   placeholder={fieldHints[f.key] ?? `Enter ${f.label.toLowerCase()}`}
@@ -271,6 +323,9 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
                   value={details[f.key] ?? ''}
                   maxLength={2000}
                   aria-invalid={!!errors[`details.${f.key}`]}
+                  aria-describedby={
+                    errors[`details.${f.key}`] ? `${fieldId(`details.${f.key}`)}-error` : undefined
+                  }
                   onChange={(e) => setDetails({ ...details, [f.key]: e.target.value })}
                 />
                 {(f.type === 'date' || f.type === 'datetime-local') && (
@@ -282,6 +337,7 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
                 )}
               </>
             ),
+            !f.optional,
           ),
         )}
       </div>
@@ -299,6 +355,7 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
             ? 'Requirements'
             : 'Additional requirements (optional)',
         <textarea
+          id={fieldId('message')}
           className="form-control"
           name="message"
           placeholder={
@@ -315,7 +372,9 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
           maxLength={4000}
           required={['general', 'consultancy'].includes(chosen)}
           aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? `${fieldId('message')}-error` : undefined}
         />,
+        ['general', 'consultancy'].includes(chosen),
       )}
       <div className="hidden" aria-hidden="true">
         <label>
@@ -327,9 +386,18 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
         'consent',
         'Privacy acknowledgement',
         <span className="flex items-start gap-3 text-sm font-normal">
-          <input className="mt-1" type="checkbox" name="consent" required />I agree to be contacted
-          about this enquiry and acknowledge the privacy information below.
+          <input
+            className="mt-1"
+            id={fieldId('consent')}
+            type="checkbox"
+            name="consent"
+            required
+            aria-invalid={!!errors.consent}
+            aria-describedby={errors.consent ? `${fieldId('consent')}-error` : undefined}
+          />
+          I agree to be contacted about this enquiry and acknowledge the privacy information below.
         </span>,
+        true,
       )}
       <label className="mailing-consent-row">
         <input className="mt-1" type="checkbox" name="marketingConsent" />
@@ -341,24 +409,37 @@ export function EnquiryForm({ service = 'general' }: { service?: EnquiryService 
       <p className="text-sm leading-relaxed text-muted">
         We use your contact and enquiry details to assess and follow up your request. Authorized
         handlers can access this information.{' '}
-        {options
-          ? `Enquiries are retained for ${options.retentionDays} days in this environment.`
-          : 'Loading privacy information…'}{' '}
+        {privacyLoading
+          ? 'Loading privacy information…'
+          : options?.available
+            ? `Enquiries are retained for ${options.retentionDays} days.`
+            : 'Online enquiries are temporarily unavailable. Please contact Long Wing Express directly.'}{' '}
         <a className="underline hover:text-brand" href="/privacy-policy">
           Read our Privacy Policy.
         </a>
       </p>
-      {notice && (
-        <p role="alert" className="text-sm text-red-800">
-          {notice}
+      {!options?.available && !privacyLoading && (
+        <p className="text-sm text-red-800" role="status">
+          {notice ||
+            'Online enquiries are not available yet. Please email info@longwingexpress.com or call +254 733 444 775.'}
         </p>
       )}
-      {options && !options.available && (
-        <p role="status">
-          Online enquiries are not yet available. Please contact the company directly.
-        </p>
+      {notice && Object.keys(errors).length > 0 && (
+        <div ref={errorSummaryRef} className="enquiry-error-summary" role="alert" tabIndex={-1}>
+          <p className="font-semibold">{notice}</p>
+          <ul>
+            {Object.entries(errors).map(([key, message]) => (
+              <li key={key}>
+                <a href={`#${fieldId(key)}`}>{message}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
-      <button className="button-primary" disabled={busy || !options?.available}>
+      <button
+        className="button-primary min-h-11 w-full sm:w-auto"
+        disabled={busy || !options?.available}
+      >
         {busy ? 'Submitting…' : 'Submit enquiry'}
       </button>
     </form>

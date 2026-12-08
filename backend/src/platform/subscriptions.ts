@@ -76,6 +76,15 @@ export function subscriptionRoutes(env: Env, getStore: () => PlatformStore | und
       legacyHeaders: false,
     }),
     async (req, res) => {
+      if (
+        env.APP_ENV === 'production' &&
+        (env.ENQUIRY_POLICY_APPROVED !== 'true' || env.ENQUIRY_PRIVACY_VERSION === 'development-v1')
+      ) {
+        res.status(503).json({
+          error: { message: 'Online subscriptions are not available yet. Please contact us.' },
+        });
+        return;
+      }
       const input = subscriptionSchema.parse(req.body);
       if (input.privacyVersion !== env.ENQUIRY_PRIVACY_VERSION) {
         res

@@ -12,7 +12,7 @@ import { renderToString } from 'react-dom/server';
 import { Admin, adminModule } from './admin/Admin';
 import { App } from './public/App';
 import { structuredData } from './public/content/structured-data';
-import { resolvePage } from './public/content/pages';
+import { resolvePage, type EnquiryOptions } from './public/content/pages';
 function escape(value: string) {
   return value.replace(
     /[&<>"']/g,
@@ -39,9 +39,11 @@ export function render(
     entry?: PublicTeam | PublicCaseStudy | PublicReport | null;
     entryTotal?: number;
     entryPage?: number;
+    enquiryOptions?: EnquiryOptions;
   },
 ) {
   let page = resolvePage(url);
+  if (content?.enquiryOptions) page = { ...page, enquiryOptions: content.enquiryOptions };
   if (page.kind === 'search')
     page = {
       ...page,

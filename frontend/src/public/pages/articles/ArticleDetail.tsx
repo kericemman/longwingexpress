@@ -6,6 +6,7 @@ import {
 import { Heading } from '../../../shared/ui/Heading';
 import { RichContent, richHeadings } from '../../../shared/ui/RichContent';
 import { SubscribeForm } from '../../components/forms/SubscribeForm';
+import type { EnquiryOptions } from '../../content/pages';
 
 const publishedDate = (value: string) =>
   new Intl.DateTimeFormat('en-KE', {
@@ -13,7 +14,13 @@ const publishedDate = (value: string) =>
     timeZone: 'Africa/Nairobi',
   }).format(new Date(value));
 
-export function ArticleDetail({ article }: { article: PublicArticle }) {
+export function ArticleDetail({
+  article,
+  enquiryOptions,
+}: {
+  article: PublicArticle;
+  enquiryOptions?: EnquiryOptions;
+}) {
   const headings = article.richBody ? richHeadings(article.richBody) : [];
   const category = articleCategoryLabels[article.category ?? 'company-news'];
   const author = article.bylineName || article.authorName;
@@ -69,7 +76,7 @@ export function ArticleDetail({ article }: { article: PublicArticle }) {
           ) : (
             article.body.split(/\n\s*\n/).map((paragraph) => <p key={paragraph}>{paragraph}</p>)
           )}
-          <SubscribeForm />
+          <SubscribeForm enquiryOptions={enquiryOptions} />
         </div>
 
         <aside className="article-detail-sidebar" aria-label="Article information">

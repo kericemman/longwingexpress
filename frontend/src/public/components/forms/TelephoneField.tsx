@@ -8,8 +8,9 @@ import {
   type CountryCode,
 } from '@longwing/shared';
 const countries = getCountries();
-export function TelephoneField({ error }: { error?: string }) {
-  const id = useId();
+export function TelephoneField({ error, id: fieldId }: { error?: string; id?: string }) {
+  const generatedId = useId();
+  const id = fieldId ?? generatedId;
   const picker = useRef<HTMLDetailsElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const closePicker = (restoreFocus = false) => {

@@ -20,13 +20,17 @@ The existing `backend/.env` is preserved. Existing environment variables take pr
 ```sh
 npm run check
 npm run format:check
+ npm run test:security
+ npm run test:workflow
+ npm run test:enquiries
+ npm run test:ssr
 NODE_ENV=production APP_ENV=local PORT=4300 PUBLIC_ORIGIN=http://127.0.0.1:4300 npm start
 npm run smoke
 ```
 
-Run the last smoke command in another terminal while the built server is running. The same Express process hosts public SSR, client assets and `/api/v1`. The production frontend entry is `frontend/dist/server/entry-server.js`; backend runtime is `backend/dist/server.js`.
+Run the smoke command in another terminal while the built server is running. It performs read-only requests against public SSR, admin restrictions, health endpoints and library privacy filters. The same Express process hosts public SSR, client assets and `/api/v1`. The production frontend entry is `frontend/dist/server/entry-server.js`; backend runtime is `backend/dist/server.js`.
 
-Available automated checks in this checkout are `npm run format:check`, `npm audit`, `npm run check`, and `npm run test:security`. The previous MongoDB/editor/collection test commands described in older phase handovers are not present in this repository snapshot and must be restored before relying on that broader historical coverage. `npm run smoke` verifies the running production build.
+The workflow tests check independent editorial approval and private-report reader scope. The enquiry tests use temporary in-memory MongoDB to verify intake persistence, idempotent retries, queued notifications and production policy enforcement. SSR tests cover privacy availability, the real statistic values and the team profile shell. These tests do not use a production or persistent local database.
 
 Health endpoints: `/api/v1/health/live` reports process health; `/api/v1/health/ready` requires the application runtime and MongoDB connection. Readiness does not validate Resend, email jobs or Cloudinary operations. Behind one reverse proxy, set `TRUST_PROXY_HOPS=1` and bind the app to `127.0.0.1`; the default is `0`.
 

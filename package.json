@@ -23,6 +23,8 @@
     "smoke": "tsx scripts/smoke.ts",
     "test:security": "node --import tsx --test backend/tests/security.test.ts",
     "test:workflow": "node --import tsx --test backend/tests/workflow.test.ts",
+    "test:enquiries": "node --import tsx --test backend/tests/enquiries.test.ts",
+    "test:ssr": "node --import tsx --test frontend/tests/ssr.test.ts",
     "predev": "npm run build --workspace shared",
     "db:check": "tsx scripts/database-check.ts",
     "dev:local": "npm run build --workspace shared && tsx scripts/dev-local.ts",

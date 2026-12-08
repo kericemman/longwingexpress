@@ -1,13 +1,40 @@
-import {
-  plainText,
-  type PublicTeam,
-  type PublicCaseStudy,
-  type PublicReport,
-} from '@longwing/shared';
+import { type PublicTeam, type PublicCaseStudy, type PublicReport } from '@longwing/shared';
+import { useState } from 'react';
 import type { SitePage } from '../../content/pages';
 import { Heading } from '../../../shared/ui/Heading';
+import { plainText } from '@longwing/shared';
 import { RichContent } from '../../../shared/ui/RichContent';
 type Entry = PublicTeam | PublicCaseStudy | PublicReport;
+function TeamCard({ entry }: { entry: PublicTeam }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  return (
+    <a className="team-card" href={`/team/${entry.slug}`}>
+      <span className="team-card-media">
+        {entry.portraitId && !imageFailed ? (
+          <img
+            src={`/api/v1/media/${entry.portraitId}`}
+            alt={entry.name}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <span className="team-photo-fallback" aria-hidden="true">
+            Long Wing Express
+          </span>
+        )}
+        <span className="team-card-indicator" aria-hidden="true">
+          ↗
+        </span>
+      </span>
+      <span className="team-card-copy">
+        <Heading level={2} className="team-card-name">
+          {entry.name}
+        </Heading>
+        <span className="team-card-title">{entry.jobTitle}</span>
+      </span>
+    </a>
+  );
+}
 export function PublishedEntries({ page }: { page: SitePage }) {
   const current = page.entryPage ?? 1;
   const entries =
@@ -24,38 +51,47 @@ export function PublishedEntries({ page }: { page: SitePage }) {
       : page.entries;
   return (
     <>
-      <div
-        dir="ltr"
-        className={`mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 ${page.path === '/team' ? 'lg:grid-cols-3' : ''}`}
-      >
-        {entries?.map((entry) => (
-          <article key={entry.slug} className="border-t border-line py-6">
-            {'portraitId' in entry && entry.portraitId && (
-              <img
-                className="mb-5 h-48 w-48 rounded-lg object-cover"
-                src={`/api/v1/media/${entry.portraitId}`}
-                alt={entry.name}
-                loading="lazy"
-              />
-            )}
-            <Heading level={2}>
-              <a className="hover:text-brand" href={`${page.path}/${entry.slug}`}>
-                {'name' in entry ? entry.name : entry.title}
+      {page.path === '/team' ? (
+        <ul className="team-grid mt-7" dir="ltr" aria-label="Long Wing Express team members">
+          {entries
+            ?.filter((entry): entry is PublicTeam => 'jobTitle' in entry)
+            .map((entry) => (
+              <li key={entry.slug}>
+                <TeamCard entry={entry} />
+              </li>
+            ))}
+        </ul>
+      ) : (
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {entries?.map((entry) => (
+            <article key={entry.slug} className="border-t border-line py-6">
+              {'portraitId' in entry && entry.portraitId && (
+                <img
+                  className="mb-5 h-48 w-48 rounded-lg object-cover"
+                  src={`/api/v1/media/${entry.portraitId}`}
+                  alt={entry.name}
+                  loading="lazy"
+                />
+              )}
+              <Heading level={2}>
+                <a className="hover:text-brand" href={`${page.path}/${entry.slug}`}>
+                  {'name' in entry ? entry.name : entry.title}
+                </a>
+              </Heading>
+              <p className="mt-4 text-muted">
+                {'jobTitle' in entry
+                  ? entry.jobTitle
+                  : 'description' in entry
+                    ? entry.description
+                    : entry.summary}
+              </p>
+              <a className="nav-link mt-4" href={`${page.path}/${entry.slug}`}>
+                View details →
               </a>
-            </Heading>
-            <p className="mt-4 text-muted">
-              {'jobTitle' in entry
-                ? entry.jobTitle
-                : 'description' in entry
-                  ? entry.description
-                  : entry.summary}
-            </p>
-            <a className="nav-link mt-4" href={`${page.path}/${entry.slug}`}>
-              View details →
-            </a>
-          </article>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
+      )}
       {!page.entries?.length && (
         <p className="mt-8 text-muted">
           {page.unavailable
@@ -78,39 +114,82 @@ export function PublishedEntries({ page }: { page: SitePage }) {
     </>
   );
 }
-export function PublishedEntry({ entry }: { entry: Entry }) {
+export function PublishedEntry({
+  entry,
+  otherEntries = [],
+}: {
+  entry: Entry;
+  otherEntries?: Entry[];
+}) {
+  const [portraitFailed, setPortraitFailed] = useState(false);
+  const longBiography = 'biography' in entry && plainText(entry.biography).trim().length >= 1000;
   return (
-    <article className={`mt-6 ${'biography' in entry ? 'max-w-none' : 'max-w-3xl'}`}>
+    <article className={`mt-6 ${'biography' in entry ? 'team-profile' : 'max-w-3xl'}`}>
       {'biography' in entry ? (
-        <div
-          className={
-            entry.portraitId
-              ? 'grid gap-7 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-12'
-              : ''
-          }
-        >
-          {entry.portraitId && (
-            <img
-              className="h-56 w-56 rounded-lg object-cover"
-              src={`/api/v1/media/${entry.portraitId}`}
-              alt={entry.name}
-            />
-          )}
-          <div>
-            <p className="mb-5 font-medium text-brand">{entry.jobTitle}</p>
-            <RichContent
-              className={
-                plainText(entry.biography).trim().length >= 1000 ? 'team-biography-columns' : ''
-              }
-              document={entry.biography}
-            />
+        <>
+          <a className="team-back-link" href="/team">
+            <span aria-hidden="true">←</span> Back to the team
+          </a>
+          <div className="team-profile-photo">
+            {entry.portraitId && !portraitFailed ? (
+              <img
+                src={`/api/v1/media/${entry.portraitId}`}
+                alt={entry.name}
+                onError={() => setPortraitFailed(true)}
+              />
+            ) : (
+              <span className="team-photo-fallback" aria-hidden="true">
+                Long Wing Express
+              </span>
+            )}
+          </div>
+          <div className="team-profile-heading">
+            <p className="eyebrow">LONG WING EXPRESS TEAM</p>
+            <Heading level={1} className="team-profile-name mt-3">
+              {entry.name}
+            </Heading>
+            <p className="team-profile-job">{entry.jobTitle}</p>
             {entry.profileLink && (
-              <a className="nav-link mt-5" href={entry.profileLink} rel="noopener noreferrer">
-                Professional profile →
+              <a className="team-profile-link" href={entry.profileLink} rel="noopener noreferrer">
+                Professional profile <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>
-        </div>
+          <section className="team-biography" aria-labelledby="team-biography-title">
+            <Heading level={2} id="team-biography-title" className="team-biography-label">
+              Professional background
+            </Heading>
+            <RichContent
+              className={longBiography ? 'team-biography-columns' : ''}
+              document={entry.biography}
+            />
+          </section>
+          {!!otherEntries.filter(
+            (candidate) => 'biography' in candidate && candidate.slug !== entry.slug,
+          ).length && (
+            <section className="team-other-members" aria-labelledby="team-other-title">
+              <Heading id="team-other-title" className="team-other-heading">
+                Meet the team
+              </Heading>
+              <ul className="team-other-grid">
+                {otherEntries
+                  .filter(
+                    (candidate): candidate is PublicTeam =>
+                      'biography' in candidate && candidate.slug !== entry.slug,
+                  )
+                  .slice(0, 4)
+                  .map((candidate) => (
+                    <li key={candidate.slug}>
+                      <a href={`/team/${candidate.slug}`}>
+                        <span>{candidate.name}</span>
+                        <span>{candidate.jobTitle}</span>
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          )}
+        </>
       ) : 'challenge' in entry ? (
         <>
           <p className="text-muted">
@@ -151,7 +230,9 @@ export function PublishedEntry({ entry }: { entry: Entry }) {
           )}
         </>
       )}
-      <p className="mt-8 text-xs text-muted">Published {entry.publishedAt.slice(0, 10)}</p>
+      {'biography' in entry ? null : (
+        <p className="mt-8 text-xs text-muted">Published {entry.publishedAt.slice(0, 10)}</p>
+      )}
     </article>
   );
 }

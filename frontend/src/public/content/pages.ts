@@ -29,6 +29,11 @@ export type PageKind =
   | 'testimonial'
   | 'testimonial-consent'
   | 'testimonial-terms';
+export type EnquiryOptions = {
+  privacyVersion: string;
+  retentionDays: number;
+  available: boolean;
+};
 export type SitePage = {
   kind: PageKind;
   search?: SearchResults;
@@ -53,6 +58,7 @@ export type SitePage = {
   entryPage?: number;
   entryTotal?: number;
   enquiryService?: EnquiryService;
+  enquiryOptions?: EnquiryOptions;
 };
 export function resolvePage(url: string): SitePage {
   const requestedUrl = new URL(url, 'http://localhost');

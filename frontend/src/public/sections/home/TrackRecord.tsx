@@ -44,8 +44,8 @@ export function TrackRecord({
         )}
         <div className="track-record-bottom">
           <p className="max-w-2xl text-sm leading-relaxed">
-            Figures represent historical cargo activity, not guaranteed delivery performance or
-            future capacity. Reporting period: 2023–2025.
+            Figures represent historical cargo activity for the reporting periods shown, not
+            guaranteed delivery performance or future capacity.
           </p>
           {reportPath ? (
             <a className="track-report-link" href={reportPath}>

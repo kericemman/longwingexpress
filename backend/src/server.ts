@@ -43,6 +43,16 @@ app.locals.platformEnabled = Boolean(platform);
 app.use(seoRoutes(env, () => platform?.store));
 const loadContent = async (url: string) => {
   const pathname = new URL(url, env.PUBLIC_ORIGIN).pathname;
+  const enquiryOptions = {
+    privacyVersion: env.ENQUIRY_PRIVACY_VERSION,
+    retentionDays: env.ENQUIRY_RETENTION_DAYS,
+    available:
+      Boolean(platform) &&
+      (env.APP_ENV !== 'production' ||
+        (env.ENQUIRY_POLICY_APPROVED === 'true' &&
+          env.ENQUIRY_PRIVACY_VERSION !== 'development-v1')),
+  };
+  if (pathname === '/contact' || pathname === '/request-quote') return { enquiryOptions };
   if (pathname === '/search') {
     const parsed = searchQuerySchema.safeParse(
       Object.fromEntries(new URL(url, env.PUBLIC_ORIGIN).searchParams),
@@ -98,14 +108,25 @@ const loadContent = async (url: string) => {
       : { items: [], total: 0, unavailable: true };
   if (/^\/articles\/[a-z0-9-]+$/.test(pathname))
     return platform
-      ? { article: await platform.store.publicArticle(pathname.split('/')[2]!) }
-      : { unavailable: true };
+      ? { article: await platform.store.publicArticle(pathname.split('/')[2]!), enquiryOptions }
+      : { unavailable: true, enquiryOptions };
   const libraryMatch = /^\/(team|case-studies|reports)(?:\/([a-z0-9-]+))?$/.exec(pathname);
   if (libraryMatch) {
     if (!platform) return { unavailable: true };
     const module = libraryMatch[1] as 'team' | 'case-studies' | 'reports';
-    if (libraryMatch[2])
-      return { entry: await platform.store.publicEntry(module, libraryMatch[2]) };
+    if (libraryMatch[2]) {
+      const entry = await platform.store.publicEntry(module, libraryMatch[2]);
+      if (module === 'team') {
+        const related = await platform.store.publicLibrary('team', 1);
+        return {
+          entry,
+          entries: related.items,
+          entryTotal: related.total,
+          entryPage: related.page,
+        };
+      }
+      return { entry };
+    }
     const page = Math.max(
       1,
       Math.min(

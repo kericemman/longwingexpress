@@ -32,6 +32,7 @@ import { ArticleDetail } from './pages/articles/ArticleDetail';
 import { Header } from './components/layout/Header';
 import { services, type SitePage } from './content/pages';
 export function App({ page }: { page: SitePage }) {
+  const teamProfile = page.path.startsWith('/team/') && page.entry && 'biography' in page.entry;
   return (
     <>
       <a className="skip-link" href="#main">
@@ -54,7 +55,7 @@ export function App({ page }: { page: SitePage }) {
         ) : page.path === '/about-us' ? (
           <About />
         ) : page.path === '/contact' ? (
-          <Contact />
+          <Contact enquiryOptions={page.enquiryOptions} />
         ) : page.path === '/privacy-policy' ? (
           <LegalPage type="privacy" />
         ) : page.path === '/terms-of-use' ? (
@@ -66,7 +67,7 @@ export function App({ page }: { page: SitePage }) {
         ) : page.kind === 'testimonial-terms' ? (
           <TestimonialTerms />
         ) : page.kind === 'article' && page.article ? (
-          <ArticleDetail article={page.article} />
+          <ArticleDetail article={page.article} enquiryOptions={page.enquiryOptions} />
         ) : page.kind === 'home' ? (
           <>
             <Hero />
@@ -113,10 +114,14 @@ export function App({ page }: { page: SitePage }) {
               <span aria-hidden="true">/</span>
               <span aria-current="page">{page.title}</span>
             </nav>
-            <p className="eyebrow mt-8">LONG WING EXPRESS</p>
-            <Heading level={1} className="mt-3 max-w-3xl">
-              {page.title}
-            </Heading>
+            {!teamProfile && (
+              <>
+                <p className="eyebrow mt-8">LONG WING EXPRESS</p>
+                <Heading level={1} className="mt-3 max-w-3xl">
+                  {page.title}
+                </Heading>
+              </>
+            )}
             {page.article?.richBody && (
               <div className="mt-6 max-w-3xl">
                 <RichContent document={page.article.richBody} />
@@ -127,8 +132,13 @@ export function App({ page }: { page: SitePage }) {
                 {p}
               </p>
             ))}
-            {page.entries && <PublishedEntries page={page} />}
-            {page.entry && <PublishedEntry entry={page.entry} />}
+            {page.entries && !teamProfile && <PublishedEntries page={page} />}
+            {page.entry && (
+              <PublishedEntry
+                entry={page.entry}
+                otherEntries={teamProfile ? (page.entries ?? []) : []}
+              />
+            )}
             {page.statistics && <StatisticsList items={page.statistics} />}
             {page.kind === 'search' && <PublicSearch page={page} />}
             {page.kind === 'statistics' && !page.statistics?.length && (
@@ -213,7 +223,10 @@ export function App({ page }: { page: SitePage }) {
                       ? "Tell us what you're shipping, where it's going, and when you need it there."
                       : 'Share the service-specific details below so our team can assess your requirements and discuss the next step.'}
                   </p>
-                  <EnquiryForm service={page.enquiryService ?? 'air-freight'} />
+                  <EnquiryForm
+                    service={page.enquiryService ?? 'air-freight'}
+                    enquiryOptions={page.enquiryOptions}
+                  />
                 </div>
               </div>
             )}

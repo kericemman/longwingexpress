@@ -1,8 +1,9 @@
 import { ArrowUpRightIcon } from '@phosphor-icons/react';
 import { EnquiryForm } from '../../components/forms/EnquiryForm';
 import { Heading } from '../../../shared/ui/Heading';
+import type { EnquiryOptions } from '../../content/pages';
 
-export function Contact() {
+export function Contact({ enquiryOptions }: { enquiryOptions?: EnquiryOptions }) {
   return (
     <>
       <section className="contact-hero" aria-labelledby="contact-title">
@@ -32,7 +33,7 @@ export function Contact() {
                 the selected service.
               </p>
             </header> */}
-            <EnquiryForm />
+            <EnquiryForm enquiryOptions={enquiryOptions} />
           </div>
 
           <aside className="contact-details" aria-labelledby="company-details-title">

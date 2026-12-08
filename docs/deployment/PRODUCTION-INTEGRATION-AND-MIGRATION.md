@@ -103,12 +103,15 @@ npm run format:check
 npm audit
 npm run check
 npm run test:security
+npm run test:workflow
+npm run test:enquiries
+npm run test:ssr
 NODE_ENV=production APP_ENV=local PORT=4300 PUBLIC_ORIGIN=http://127.0.0.1:4300 node backend/dist/server.js
 npm run smoke
 npm prune --omit=dev
 ```
 
-The SSR smoke check tests local homepage/service rendering, canonical and legacy routes, admin noindex/no-store behavior, public library privacy filters, and readiness/live endpoints. The project's existing `test:security` suite also exercises the real HTTP middleware; no separate API workflow integration suite is currently present in this checkout. Do not point tests at the production database. Test production CRUD only with a dedicated staging database or an explicitly isolated production test record approved for that purpose.
+The workflow suite checks independent editorial approval and private-report reader scope. Enquiry tests use temporary in-memory MongoDB to verify persistence, idempotent retries, queued notifications and production policy enforcement; SSR tests cover privacy availability, statistics and the team profile shell. The SSR smoke check tests homepage/service rendering, canonical and legacy routes, admin noindex/no-store behavior, public library privacy filters, and readiness/live endpoints. All test commands are isolated from the production database. Test production CRUD only with a dedicated staging database or an explicitly isolated production test record approved for that purpose.
 
 After deploy, check from the VPS and from an external browser:
 
