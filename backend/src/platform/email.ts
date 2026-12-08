@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { Resend } from 'resend';
 import { z } from 'zod';
 import type { RequestHandler } from 'express';
-import type { Env } from '../config/env.js';
+import { emailSenderAddressSchema, emailSenderNameSchema, type Env } from '../config/env.js';
 import type { PlatformStore } from './store.js';
 import type { EmailJob, EnquiryRecord } from './enquiries.js';
 import { canDeliverEmail } from '../services/integration-policy.js';
@@ -17,6 +17,21 @@ export type EmailTransport = (
   payload: EmailPayload,
   key: string,
 ) => Promise<{ id?: string; retryable?: boolean; code?: string }>;
+export function formatEmailSender(address: string, displayName: string): string {
+  const addressResult = emailSenderAddressSchema.safeParse(address);
+  const nameResult = emailSenderNameSchema.safeParse(displayName);
+  if (!addressResult.success || !nameResult.success)
+    throw new Error('Invalid email sender configuration.');
+  const safeAddress = addressResult.data;
+  const safeName = nameResult.data;
+  const parsed = /^(?:([^<>]+?)\s*<([^<>]+)>|([^<>]+))$/u.exec(safeAddress);
+  if (!parsed) throw new Error('Invalid email sender configuration.');
+  const mailbox = (parsed[2] ?? parsed[3] ?? '').trim();
+  const phrase = /^[\p{L}\p{N}]+(?:[ .'-][\p{L}\p{N}]+)*$/u.test(safeName)
+    ? safeName
+    : `"${safeName.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`;
+  return `${phrase} <${mailbox}>`;
+}
 export function resendTransport(env: Env): EmailTransport {
   return async (payload, key) => {
     try {
@@ -49,14 +64,19 @@ export function resendTransport(env: Env): EmailTransport {
     }
   };
 }
-export function emailTemplate(record: EnquiryRecord, job: EmailJob, origin: string): EmailPayload {
+export function emailTemplate(
+  record: EnquiryRecord,
+  job: EmailJob,
+  origin: string,
+  senderName = 'Longwing Express',
+): EmailPayload {
   const isAdminUpdate = job.kind === 'notification';
   const heading = isAdminUpdate ? 'New customer enquiry' : 'We received your enquiry';
   const body = isAdminUpdate
     ? `A new ${record.input.service.replaceAll('-', ' ')} request is ready for review. Reference: ${record.reference}.`
     : `Thank you for contacting Long Wing Express. We have received your request and our cargo team will review it. Keep this reference for follow-up: ${record.reference}.`;
   return {
-    from: job.from,
+    from: formatEmailSender(job.from, senderName),
     to: job.to,
     subject: isAdminUpdate
       ? `New Long Wing enquiry · ${record.reference}`
@@ -116,7 +136,7 @@ export async function processMailingJobs(
     const attempts = job.attempts + 1;
     const result = await transport(
       {
-        from: job.from,
+        from: formatEmailSender(job.from, env.NEWSLETTER_EMAIL_FROM_NAME),
         to: job.to,
         subject: job.subject,
         text: `${job.title}\n\n${job.summary}\n\n${job.url}`,
@@ -224,7 +244,7 @@ export async function processEmailJobs(
     const attempts = job.attempts + 1;
     await update({ attempts, firstAttemptAt: job.firstAttemptAt ?? now });
     const outcome = await transport(
-      emailTemplate(record, job, env.PUBLIC_ORIGIN),
+      emailTemplate(record, job, env.PUBLIC_ORIGIN, env.EMAIL_FROM_NAME),
       `longwing/${record._id}/${job.id}`,
     );
     if (outcome.id) {

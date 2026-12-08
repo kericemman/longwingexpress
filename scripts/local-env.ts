@@ -8,7 +8,9 @@ export async function loadLocalEnquirySettings() {
     >;
     for (const key of [
       'EMAIL_FROM',
+      'EMAIL_FROM_NAME',
       'NEWSLETTER_EMAIL_FROM',
+      'NEWSLETTER_EMAIL_FROM_NAME',
       'ENQUIRY_NOTIFICATION_EMAIL',
       'STAGING_EMAIL_ALLOWLIST',
       'EMAIL_DELIVERY_ENABLED',

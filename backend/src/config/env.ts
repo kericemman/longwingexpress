@@ -1,5 +1,33 @@
 import { z } from 'zod';
 import { appEnvironmentSchema } from '@longwing/shared';
+const hasHeaderControl = (value: string) =>
+  [...value].some((character) => {
+    const code = character.codePointAt(0)!;
+    return code <= 0x1f || code === 0x7f || code === 0x2028 || code === 0x2029;
+  });
+export const emailSenderNameSchema = z
+  .string()
+  .max(80)
+  .refine(
+    (value) => value.trim().length > 0 && !hasHeaderControl(value) && !/[<>]/u.test(value),
+    'Sender names must not be empty or contain control characters or angle brackets.',
+  )
+  .transform((value) => value.trim());
+export const emailSenderAddressSchema = z
+  .string()
+  .max(320)
+  .refine(
+    (value) => !hasHeaderControl(value),
+    'Sender addresses must not contain control characters.',
+  )
+  .transform((value) => value.trim())
+  .refine((value) => {
+    const match = /^(?:([^<>]+?)\s*<([^<>]+)>|([^<>]+))$/u.exec(value);
+    if (!match) return false;
+    const existingName = match[1]?.trim();
+    if (existingName && !emailSenderNameSchema.safeParse(existingName).success) return false;
+    return z.email().safeParse((match[2] ?? match[3] ?? '').trim()).success;
+  }, 'Use a valid email address or safe Display Name <email> sender value.');
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   APP_ENV: appEnvironmentSchema.default('local'),
@@ -22,22 +50,10 @@ const schema = z.object({
   ENQUIRY_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(30),
   ENQUIRY_PRIVACY_VERSION: z.string().min(1).max(80).default('development-v1'),
   EMAIL_WORKER_ENABLED: z.enum(['true', 'false']).default('false'),
-  EMAIL_FROM: z
-    .string()
-    .max(320)
-    .refine((value) => {
-      const match = /^(?:[^<>\r\n]{1,80}\s<([^<>]+)>|([^<>\r\n]+))$/.exec(value);
-      return !!match && z.email().safeParse(match[1] ?? match[2]).success;
-    }, 'Use a sender email or Name <sender email>.')
-    .default('no-reply@longwingexpress.co.ke'),
-  NEWSLETTER_EMAIL_FROM: z
-    .string()
-    .max(320)
-    .refine((value) => {
-      const match = /^(?:[^<>\r\n]{1,80}\s<([^<>]+)>|([^<>\r\n]+))$/.exec(value);
-      return !!match && z.email().safeParse(match[1] ?? match[2]).success;
-    }, 'Use a sender email or Name <sender email>.')
-    .default('notifications@longwingexpress.co.ke'),
+  EMAIL_FROM: emailSenderAddressSchema.default('no-reply@longwingexpress.co.ke'),
+  EMAIL_FROM_NAME: emailSenderNameSchema.default('Longwing Express'),
+  NEWSLETTER_EMAIL_FROM: emailSenderAddressSchema.default('notifications@longwingexpress.co.ke'),
+  NEWSLETTER_EMAIL_FROM_NAME: emailSenderNameSchema.default('Longwing Express Team'),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),

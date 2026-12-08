@@ -7198,6 +7198,13 @@ html {
     color 160ms ease,
     background-color 160ms ease;
 }
+.team-icon {
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+.team-card-indicator .team-icon {
+  color: inherit;
+}
 .team-card:hover .team-card-indicator,
 .team-card:focus-visible .team-card-indicator {
   background: var(--color-brand);
@@ -7215,7 +7222,9 @@ html {
   line-height: 1.35 !important;
 }
 .team-card-title {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
   margin-top: 6px;
   color: var(--color-muted);
   font-size: 0.8rem;
@@ -7260,10 +7269,16 @@ html {
   line-height: 1.2 !important;
 }
 .team-profile-job {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   margin-top: 9px;
   color: var(--color-brand);
   font-size: 0.9rem;
   line-height: 1.4;
+}
+.team-role-icon {
+  margin-top: 1px;
 }
 .team-profile-link {
   display: inline-flex;
@@ -7275,6 +7290,11 @@ html {
   font-size: 0.85rem;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+.team-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .team-biography {
   max-width: 72ch;
@@ -7306,14 +7326,22 @@ html {
   list-style: none;
 }
 .team-other-grid a {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
   min-height: 62px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
+  gap: 3px 10px;
   border-bottom: 1px solid var(--color-line);
   color: var(--color-ink);
   text-decoration: none;
+}
+.team-other-grid a span {
+  grid-column: 1;
+}
+.team-other-indicator {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--color-brand);
 }
 .team-other-grid a span:first-child {
   font-size: 0.88rem;

@@ -1,4 +1,6 @@
 import { type PublicTeam, type PublicCaseStudy, type PublicReport } from '@longwing/shared';
+import { LinkedinLogo } from '@phosphor-icons/react';
+import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
 import type { SitePage } from '../../content/pages';
 import { Heading } from '../../../shared/ui/Heading';
@@ -23,14 +25,23 @@ function TeamCard({ entry }: { entry: PublicTeam }) {
           </span>
         )}
         <span className="team-card-indicator" aria-hidden="true">
-          ↗
+          <ArrowUpRight className="team-icon" size={18} strokeWidth={1.8} />
         </span>
+        <span className="sr-only">View profile</span>
       </span>
       <span className="team-card-copy">
         <Heading level={2} className="team-card-name">
           {entry.name}
         </Heading>
-        <span className="team-card-title">{entry.jobTitle}</span>
+        <span className="team-card-title">
+          <BriefcaseBusiness
+            className="team-icon team-role-icon"
+            size={15}
+            strokeWidth={1.8}
+            aria-hidden="true"
+          />
+          {entry.jobTitle}
+        </span>
       </span>
     </a>
   );
@@ -85,8 +96,14 @@ export function PublishedEntries({ page }: { page: SitePage }) {
                     ? entry.description
                     : entry.summary}
               </p>
-              <a className="nav-link mt-4" href={`${page.path}/${entry.slug}`}>
-                View details →
+              <a className="nav-link mt-4 team-action-link" href={`${page.path}/${entry.slug}`}>
+                View details{' '}
+                <ArrowUpRight
+                  className="team-icon"
+                  size={16}
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
               </a>
             </article>
           ))}
@@ -128,7 +145,8 @@ export function PublishedEntry({
       {'biography' in entry ? (
         <>
           <a className="team-back-link" href="/team">
-            <span aria-hidden="true">←</span> Back to the team
+            <ArrowLeft className="team-icon" size={17} strokeWidth={1.8} aria-hidden="true" />
+            Back to the team
           </a>
           <div className="team-profile-photo">
             {entry.portraitId && !portraitFailed ? (
@@ -148,10 +166,33 @@ export function PublishedEntry({
             <Heading level={1} className="team-profile-name mt-3">
               {entry.name}
             </Heading>
-            <p className="team-profile-job">{entry.jobTitle}</p>
+            <p className="team-profile-job">
+              <BriefcaseBusiness
+                className="team-icon team-role-icon"
+                size={17}
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+              {entry.jobTitle}
+            </p>
             {entry.profileLink && (
-              <a className="team-profile-link" href={entry.profileLink} rel="noopener noreferrer">
-                Professional profile <span aria-hidden="true">↗</span>
+              <a
+                className="team-profile-link"
+                href={entry.profileLink}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {/^https:\/\/(?:www\.)?linkedin\.com\//iu.test(entry.profileLink) ? (
+                  <LinkedinLogo className="team-icon" size={17} aria-hidden="true" />
+                ) : (
+                  <ExternalLink
+                    className="team-icon"
+                    size={16}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                )}
+                Professional profile <span className="sr-only">(opens in a new tab)</span>
               </a>
             )}
           </div>
@@ -183,6 +224,12 @@ export function PublishedEntry({
                       <a href={`/team/${candidate.slug}`}>
                         <span>{candidate.name}</span>
                         <span>{candidate.jobTitle}</span>
+                        <ArrowUpRight
+                          className="team-other-indicator team-icon"
+                          size={16}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
                       </a>
                     </li>
                   ))}

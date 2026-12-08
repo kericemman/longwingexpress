@@ -22,6 +22,7 @@ npm run check
 npm run format:check
  npm run test:security
  npm run test:workflow
+npm run test:email-senders
  npm run test:enquiries
  npm run test:ssr
 NODE_ENV=production APP_ENV=local PORT=4300 PUBLIC_ORIGIN=http://127.0.0.1:4300 npm start

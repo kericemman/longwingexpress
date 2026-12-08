@@ -29,6 +29,7 @@ npm audit
 npm run check
 npm run test:security
 npm run test:workflow
+npm run test:email-senders
 npm run test:enquiries
 npm run test:ssr
 npm prune --omit=dev
